@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Bruce Deng’s UX case study on designing a manual translation workflow, implementing it with AI, and reviewing the results against the original brief.">
+  <title>Translation Workbench | Bruce Deng</title>
+  <link rel="icon" href="/assets/images/23b3d9d61304bc0bde0e47893c0f0e8f8d2b0133.png">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/course-planning-n-fonts.css">
+  <link rel="stylesheet" href="/styles/translation-workbench.css">
+  <script type="module" src="/site.js"></script>
+</head>
+<body class="workbench-page">
+  <nav class="workbench-nav" aria-label="Main navigation">
+    <a href="/" data-hover-effect>← Back to home page</a>
+    <a href="/about-n/" data-hover-effect>About Me</a>
+  </nav>
+  <main id="container" class="workbench-case">
+    <span id="top"></span>
+    <header class="workbench-hero">
+      <div>
+        <p class="workbench-kicker">01. Translation Workbench</p>
+        <h1>Designing a manual translation workflow and building it with AI</h1>
+      </div>
+      <dl class="workbench-meta">
+        <div><dt>Role</dt><dd>UX Designer</dd></div>
+        <div><dt>Project</dt><dd>AI-assisted UX project</dd></div>
+        <div><dt>Tools</dt><dd>ChatGPT, Codex, Word</dd></div>
+        <div><dt>My work</dt><dd>Project brief, interaction design, AI-assisted implementation, midterm review</dd></div>
+      </dl>
+    </header>
+
+    <figure class="workbench-figure workbench-figure--hero">
+      <div class="workbench-media">
+        <a href="/assets/workbench/ask-in-context.webp" aria-label="View the full-size workbench screenshot">
+          <img src="/assets/workbench/ask-in-context.webp" width="1440" height="800" alt="Translation Workbench with a draft library, a Chinese translation editor, and an Ask ChatGPT panel">
+        </a>
+      </div>
+      <figcaption>↑ The Windows workbench with a sample draft and a question ready to ask.</figcaption>
+    </figure>
+
+    <section class="workbench-section" aria-labelledby="context">
+      <h2 id="context">1/5. Context</h2>
+      <div class="workbench-copy">
+        <h3>Keep the rhythm of translating by hand</h3>
+        <p>When I translated an English novel for my own reading practice, I wrote in Word and switched to ChatGPT whenever I needed help with a word, a sentence, or a reference. Copying passages between the two interrupted the close reading that made translating enjoyable.</p>
+        <p>I wanted to keep the physical book and my own Chinese draft at the center of the experience, with AI available when I chose to ask for help.</p>
+      </div>
+    </section>
+
+    <section class="workbench-section" aria-labelledby="brief">
+      <h2 id="brief">2/5. Original project brief</h2>
+      <div class="workbench-copy">
+        <h3>Define when AI enters the workflow</h3>
+        <p>I wrote the original project brief before implementation. I documented why I translated by hand, where switching tools broke my concentration, and four situations where AI could help: interpreting a word, unpacking a sentence, giving feedback on my draft, and explaining literary context or quotations.</p>
+        <p>The brief gave the build a clear interaction sequence. The draft stays open while I ask a question, and I decide what to use when I return to writing. I scoped the first build to Windows and specified a longer-term requirement to continue the same draft on my iPhone.</p>
+        <ol class="workbench-flow" aria-label="Translation workflow defined in the brief">
+          <li>Read the physical book</li>
+          <li>Write a Chinese draft</li>
+          <li>Ask AI when needed</li>
+          <li>Return to the draft</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="workbench-section" aria-labelledby="build">
+      <h2 id="build">3/5. AI-assisted implementation</h2>
+      <div class="workbench-copy">
+        <h3>Turn the brief into a working editor with Codex</h3>
+        <p>I used the brief to direct the build and used Codex, primarily with Sol Medium during the period covered by the report, to implement and iterate on the Windows workbench. I kept the draft as the main surface and placed ChatGPT in a side panel so I could ask a question without leaving the editor.</p>
+        <p>As the interface took shape, I iterated on the draft library, Word import, bilingual controls, and shortcuts for moving between the draft and the question field. The tool supported the manual workflow I had defined while giving me a working interface to review against the brief.</p>
+      </div>
+    </section>
+
+    <figure class="workbench-figure">
+      <div class="workbench-media">
+        <a href="/assets/workbench/early-prototype-restored.png" aria-label="View the full-size photo of the early prototype">
+          <img src="/assets/workbench/early-prototype-restored.png" width="1448" height="1086" loading="lazy" alt="Early Chinese-language prototype with a manual draft on the left and a completed ChatGPT answer on the right">
+        </a>
+      </div>
+      <figcaption>↑ An early build kept the draft and ChatGPT’s answer visible side by side. The original screen photo was restored with AI for legibility.</figcaption>
+    </figure>
+
+    <figure class="workbench-figure">
+      <div class="workbench-media">
+        <a href="/assets/workbench/draft-editor.webp" aria-label="View the full-size draft editor screenshot">
+          <img src="/assets/workbench/draft-editor.webp" width="1440" height="800" loading="lazy" alt="The Windows workbench with the draft library and writing surface, with the AI panel closed">
+        </a>
+      </div>
+      <figcaption>↑ The draft remains the primary workspace when the ChatGPT panel is closed.</figcaption>
+    </figure>
+
+    <section class="workbench-section" aria-labelledby="midterm">
+      <h2 id="midterm">4/5. Midterm report design</h2>
+      <div class="workbench-copy">
+        <h3>Turn a status table into a decision brief</h3>
+        <p>I asked AI to draft the midterm report by mapping the original brief to the working build. The first version organized status in tables. I asked for all 17 commitments to be traceable, then directed several revisions to make progress, risks, and the next acceptance test easier to scan.</p>
+        <p>In the revised report, the opening showed progress and the next test, the following page paired risks with development decisions, and the appendices kept the item-by-item scorecard and estimation method. I supplied development time and model usage separately so the report could distinguish effort from delivered functionality.</p>
+        <dl class="workbench-scorecard">
+          <div>
+            <dt>Weighted progress estimate</dt>
+            <dd><strong>49%</strong><progress value="49" max="100" aria-label="Weighted progress estimate"></progress><span>Relative implementation, integration, and testing effort for the personal release.</span></dd>
+          </div>
+          <div>
+            <dt>Original plan items available</dt>
+            <dd><strong>6 of 17</strong><progress value="6" max="17" aria-label="Original plan items available"></progress><span>Count of items marked available at the midterm review.</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="workbench-section" aria-labelledby="next">
+      <h2 id="next">5/5. Next design decisions</h2>
+      <div class="workbench-copy">
+        <h3>Make it easy to pick up the same draft</h3>
+        <p>The midterm code review surfaced three gaps that could interrupt the workflow. Each became a concrete decision for the next iteration.</p>
+        <dl class="workbench-decisions">
+          <div><dt>Drafts and AI history were stored separately.</dt><dd>Sync drafts and revisions first. Revisit history sync after the cross-device trial.</dd></div>
+          <div><dt>An AI answer could be inserted into the draft opened after the question.</dt><dd>Bind insertion to the original draft and show its name.</dd></div>
+          <div><dt>The app could fall back to nearby text when it could not match the source passage.</dt><dd>Show which passage goes to AI and let me change or skip it.</dd></div>
+        </dl>
+        <p>The next acceptance test is to write on Windows, continue the same draft on an iPhone over cellular data, and confirm the edit back on Windows. The report proposes tracking time to resume, copy-and-paste steps, and lost or misdirected edits. The iPhone test was pending at midterm.</p>
+      </div>
+    </section>
+
+    <footer class="workbench-footer">
+      <a href="#top" data-hover-effect>↑ Back to top</a>
+      <a href="/contract-n/" data-hover-effect><span>Next Project:</span> Sales Contract Creation App →</a>
+    </footer>
+  </main>
+</body>
+</html>
