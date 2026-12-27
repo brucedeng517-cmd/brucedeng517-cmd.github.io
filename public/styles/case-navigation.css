@@ -1,0 +1,51 @@
+.case-navigation {
+  position: fixed;
+  z-index: 9998;
+  top: var(--main-nav-bottom, 56px);
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 12px;
+  color: #2b2b2b;
+  background: #fafafa;
+  border-bottom: 1px solid #d1d1d1;
+  font: 14px/1.4 "Outfit:Regular", sans-serif;
+}
+
+.case-navigation-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+.case-navigation a {
+  display: grid;
+  min-width: 36px;
+  min-height: 32px;
+  place-items: center;
+  padding-inline: 4px;
+  border-radius: 2px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-navigation a:hover { background-color: #eeebe8; }
+.case-navigation a[aria-current="location"] {
+  background-color: #a83116;
+  color: #fff;
+}
+
+.case-anchor { scroll-margin-top: var(--case-scroll-offset, 120px); }
+.case-navigation-label, .case-navigation-current { display: none; }
+
+@media (width >= 800px) {
+  .case-navigation { padding-inline: 48px; }
+  .case-navigation a { min-width: 44px; }
+  .case-navigation-label, .case-navigation-current { display: block; }
+  .case-navigation-current { color: #606060; }
+}
+@media (width >= 1280px) {
+  .case-navigation { padding-inline: 64px; }
+}

@@ -9,8 +9,10 @@
   <link rel="icon" href="/assets/images/23b3d9d61304bc0bde0e47893c0f0e8f8d2b0133.png">
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/course-planning-n-fonts.css">
-  <link rel="stylesheet" href="/styles/translation-workbench.css?v=20261227">
+  <link rel="stylesheet" href="/styles/translation-workbench.css?v=section-navigation">
+  <link rel="stylesheet" href="/styles/case-navigation.css">
   <script type="module" src="/site.js"></script>
+  <script type="module" src="/case-navigation.js"></script>
 </head>
 <body class="workbench-page">
   <nav class="workbench-nav" aria-label="Main navigation">
@@ -43,7 +45,7 @@
     </figure>
 
     <section class="workbench-section" aria-labelledby="context">
-      <h2 id="context">1/6. Goals and pain points</h2>
+      <h2 id="context">1/7. Goals and pain points</h2>
       <div class="workbench-copy">
         <h3>Make it easier to stay with the book</h3>
         <p>I started this project while translating an English novel into Chinese for myself. Translating by hand slowed me down enough to notice word choice, tone, and references. I wanted to enjoy reading in English, improve my command of the language, and learn how to use AI as part of my UX practice.</p>
@@ -59,7 +61,7 @@
     </section>
 
     <section class="workbench-section" aria-labelledby="build">
-      <h2 id="build">2/6. Designing with Codex</h2>
+      <h2 id="build">2/7. Designing with Codex</h2>
       <div class="workbench-copy">
         <h3>Describe the interaction I wanted to be able to perform</h3>
         <p>As the UX designer, I defined when AI should enter the workflow, what should stay under the translator’s control, and how the editor should return focus. I gave Codex the brief and used the Windows build to refine it. Once the editor and ChatGPT panel were side by side, I could see where my attention still broke. In the conversation below, I asked for a configurable key to move between the draft and the question field, plus a way to append a translation to the existing draft at my request.</p>
@@ -78,7 +80,7 @@
     </figure>
 
     <section class="workbench-section" aria-labelledby="iterations">
-      <h2 id="iterations">3/6. Iterating the workbench</h2>
+      <h2 id="iterations">3/7. Iterating the workbench</h2>
       <div class="workbench-copy">
         <h3>Give the draft and the question their own space</h3>
         <p>My starting point was Word plus a separate ChatGPT window. The early build put a large draft field beside a question and answer panel. A document dropdown and TXT export were already visible in that version.</p>
@@ -105,7 +107,7 @@
     </figure>
 
     <section class="workbench-section" aria-labelledby="available">
-      <h2 id="available">4/6. What works today</h2>
+      <h2 id="available">4/7. What works today</h2>
       <div class="workbench-copy">
         <h3>A Windows workbench for my own use</h3>
         <p>I can write and manage drafts, import Word documents, switch the interface language, and use configurable shortcuts to move between the draft and the question field. When I ask AI for help, the workbench supports word meanings in context, sentence explanations, and an explicit action to append a literal translation.</p>
@@ -114,7 +116,7 @@
     </section>
 
     <section class="workbench-section" aria-labelledby="midterm">
-      <h2 id="midterm">5/6. Midterm review</h2>
+      <h2 id="midterm">5/7. Midterm review</h2>
       <div class="workbench-copy">
         <h3>Turn a status table into a decision brief</h3>
         <p>I asked AI to compare the build with the original plan. The first report used tables. I asked for all 17 items to remain traceable and for an overview that accounted for the different amounts of work behind each item.</p>
@@ -162,7 +164,7 @@
     </figure>
 
     <section class="workbench-section" aria-labelledby="next">
-      <h2 id="next">6/6. What I still need to test</h2>
+      <h2 id="next">6/7. What I still need to test</h2>
       <div class="workbench-copy">
         <h3>Pick up the same draft on another device</h3>
         <p>The next acceptance test is to write on Windows, continue the same draft on an iPhone over cellular data, and confirm the edit back on Windows. I plan to compare the time it takes to resume, the number of copy-and-paste steps, and any lost or misdirected edits.</p>
@@ -183,6 +185,29 @@
       </div>
       <figcaption>↑ Midterm report roadmap. The release sequence was planned at midterm and remains open for validation.</figcaption>
     </figure>
+
+    <section class="workbench-section workbench-reflection" aria-labelledby="reflection">
+      <h2 id="reflection">7/7. Midterm reflection</h2>
+      <div class="workbench-copy">
+        <div class="workbench-reflection-point">
+  <h3>Make iterations easier to manage</h3>
+          <p>I kept the brief, feedback, and build notes in one Codex chat. Next time, I’d keep a stable baseline and use a Git branch and a focused chat for each experiment so I can compare changes and iterate faster.</p>
+        </div>
+        <div class="workbench-reflection-point">
+  <h3>Find the right amount of structure</h3>
+          <p>I started with a brief, but during development I often asked for features as I thought of them and kept the documentation light. That worked well enough for a personal tool. It left me with an open question: can AI make this looser way of building sustainable, and when would clearer documentation help? I want to test that in future projects.</p>
+        </div>
+        <div class="workbench-reflection-point">
+  <h3>Ground AI-assisted design in user research</h3>
+          <p>My own workflow gave TTA a starting point. On a project for other people, I’d talk with users, observe how they work, and test the prototype with them. Those findings would help me define who I’m designing for, what they need, and how I’ll know the design helps. That clarity also changes how I can work with AI.</p>
+        </div>
+        <div class="workbench-reflection-point">
+  <h3>Use voice to move faster once the need is clear</h3>
+          <p>At this stage, I give nearly all my revision feedback to Codex by voice. It feels faster when I know who I’m designing for, what they need, and how the interaction should behave. I can describe the change as I would to a colleague, then review what comes back.</p>
+          <p>That makes me wonder whether, as AI improves, everyday conversation will be enough for more of this work, and when a structured prompt will still help. User research can give that conversation a grounding in real needs. Voice is how I communicate those needs quickly once I understand them.</p>
+        </div>
+      </div>
+    </section>
 
     <footer class="workbench-footer">
       <a href="#top" data-hover-effect>↑ Back to top</a>
