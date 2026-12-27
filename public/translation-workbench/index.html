@@ -9,10 +9,10 @@
   <link rel="icon" href="/assets/images/23b3d9d61304bc0bde0e47893c0f0e8f8d2b0133.png">
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/course-planning-n-fonts.css">
-  <link rel="stylesheet" href="/styles/translation-workbench.css?v=section-navigation">
-  <link rel="stylesheet" href="/styles/case-navigation.css">
+  <link rel="stylesheet" href="/styles/translation-workbench.css?v=case-emphasis">
+  <link rel="stylesheet" href="/styles/case-navigation.css?v=touch-header">
   <script type="module" src="/site.js"></script>
-  <script type="module" src="/case-navigation.js"></script>
+  <script type="module" src="/case-navigation.js?v=touch-header"></script>
 </head>
 <body class="workbench-page">
   <nav class="workbench-nav" aria-label="Main navigation">
@@ -49,8 +49,8 @@
       <div class="workbench-copy">
         <h3>Make it easier to stay with the book</h3>
         <p>I started this project while translating an English novel into Chinese for myself. Translating by hand slowed me down enough to notice word choice, tone, and references. I wanted to enjoy reading in English, improve my command of the language, and learn how to use AI as part of my UX practice.</p>
-        <p>My setup split one task across a physical book, a Word draft, and ChatGPT. Whenever I was unsure of a phrase, I copied or typed it into ChatGPT, read the answer, and found my place in Word again. The process also kept me at my PC. I wanted to pick up the same draft on my iPhone when I had a few minutes to read.</p>
-        <p>I wrote the initial brief before implementation. It specified four reasons to ask AI for help: a word in context, a difficult sentence, feedback on my Chinese draft, and background on a literary reference. I kept the translation itself manual and scoped the first build to Windows.</p>
+        <p>My setup split one task <strong>across a physical book, a Word draft, and ChatGPT</strong>. Whenever I was unsure of a phrase, I copied or typed it into ChatGPT, read the answer, and found my place in Word again. The process also kept me at my PC. I wanted to pick up the same draft on my iPhone when I had a few minutes to read.</p>
+        <p>I wrote the initial brief before implementation. It specified four reasons to ask AI for help: a word in context, a difficult sentence, feedback on my Chinese draft, and background on a literary reference. I <strong>kept the translation itself manual</strong> and scoped the first build to Windows.</p>
         <ol class="workbench-flow" aria-label="Translation workflow from the initial brief">
           <li>Read the physical book</li>
           <li>Write a Chinese draft</li>
@@ -64,9 +64,9 @@
       <h2 id="build">2/7. Designing with Codex</h2>
       <div class="workbench-copy">
         <h3>Describe the interaction I wanted to be able to perform</h3>
-        <p>As the UX designer, I defined when AI should enter the workflow, what should stay under the translator’s control, and how the editor should return focus. I gave Codex the brief and used the Windows build to refine it. Once the editor and ChatGPT panel were side by side, I could see where my attention still broke. In the conversation below, I asked for a configurable key to move between the draft and the question field, plus a way to append a translation to the existing draft at my request.</p>
-        <p>I found the original shortcut hard to discover and awkward to press. I asked for a simpler default and described the sequence from moving focus, to sending with Enter, to bringing a translation back with a separate action. Later, I asked Codex to separate the literal translation from the explanation so that appending it would keep the draft focused.</p>
-        <p>My role was to turn friction I experienced into interaction requirements, review the build, and decide what to change. Codex helped implement the interface and made it possible for me to try those decisions in a working prototype. The midterm report records Sol Medium as the primary coding model during the two-day period it measured.</p>
+        <p>As the UX designer, I <strong>defined when AI should enter the workflow</strong>, what should stay under the translator’s control, and how the editor should return focus. I gave Codex the brief and used the Windows build to refine it. Once the editor and ChatGPT panel were side by side, I could see where my attention still broke. In the conversation below, I asked for a configurable key to move between the draft and the question field, plus a way to append a translation to the existing draft at my request.</p>
+        <p>I found the original shortcut hard to discover and awkward to press. I asked for a simpler default and described the sequence from moving focus, to sending with Enter, to bringing a translation back with a separate action. Later, I asked Codex to <strong>separate the literal translation from the explanation</strong> so that appending it would keep the draft focused.</p>
+        <p>My role was to <strong>turn friction I experienced into interaction requirements</strong>, review the build, and decide what to change. Codex helped implement the interface and made it possible for me to try those decisions in a working prototype. The midterm report records Sol Medium as the primary coding model during the two-day period it measured.</p>
       </div>
     </section>
 
@@ -83,8 +83,8 @@
       <h2 id="iterations">3/7. Iterating the workbench</h2>
       <div class="workbench-copy">
         <h3>Give the draft and the question their own space</h3>
-        <p>My starting point was Word plus a separate ChatGPT window. The early build put a large draft field beside a question and answer panel. A document dropdown and TXT export were already visible in that version.</p>
-        <p>As the editor grew, I added a dedicated draft library, document import, bilingual controls, and a panel I could close to return to writing. The screenshots show two stages and two states of the editor. There is no capture of my original Word-and-ChatGPT setup in this case study.</p>
+        <p>My starting point was Word plus a separate ChatGPT window. The early build put <strong>a large draft field beside a question and answer panel</strong>. A document dropdown and TXT export were already visible in that version.</p>
+        <p>As the editor grew, I added <strong>a dedicated draft library, document import, bilingual controls</strong>, and a panel I could close to return to writing. The screenshots show two stages and two states of the editor. There is no capture of my original Word-and-ChatGPT setup in this case study.</p>
       </div>
     </section>
 
@@ -110,7 +110,7 @@
       <h2 id="available">4/7. What works today</h2>
       <div class="workbench-copy">
         <h3>A Windows workbench for my own use</h3>
-        <p>I can write and manage drafts, import Word documents, switch the interface language, and use configurable shortcuts to move between the draft and the question field. When I ask AI for help, the workbench supports word meanings in context, sentence explanations, and an explicit action to append a literal translation.</p>
+        <p>I can write and manage drafts, import Word documents, switch the interface language, and use configurable shortcuts to move between the draft and the question field. When I ask AI for help, the workbench supports word meanings in context, sentence explanations, and <strong>an explicit action to append a literal translation</strong>.</p>
         <p>The later build also offers draft suggestions and an option to use nearby text for literary interpretation. The midterm review treated both as partial. Comparison against the English source and verification of references still need work.</p>
       </div>
     </section>
@@ -121,8 +121,8 @@
         <h3>Turn a status table into a decision brief</h3>
         <p>I asked AI to compare the build with the original plan. The first report used tables. I asked for all 17 items to remain traceable and for an overview that accounted for the different amounts of work behind each item.</p>
         <p>In the revised report, I put progress and the next acceptance test up front. Findings were paired with design decisions, and the detailed scorecard and estimation method moved to the appendices. I recorded development hours and model usage separately from progress so neither read as evidence of product outcomes.</p>
-        <p>I used two measures in the report. The original-plan scorecard tracked 17 items and distinguished available functionality from partial work and items still to validate. The effort estimate weighted implementation, integration, and testing across six packages and counted shared work once. The 49% measures estimated delivery effort for the personal release. Learning gains and usability for other translators remain unmeasured.</p>
-        <p>The report estimated 22 of 24 points complete for the Windows editor and library, and 15 of 20 for on-demand AI. Shared storage and iPhone UI and testing together accounted for 32 of the 51 points still to do. That made continuing one draft on another device the next design priority.</p>
+        <p>I used two measures in the report. The original-plan scorecard tracked 17 items and distinguished available functionality from partial work and items still to validate. The effort estimate weighted implementation, integration, and testing across six packages and counted shared work once. <strong>The 49% measures estimated delivery effort for the personal release</strong>. Learning gains and usability for other translators remain unmeasured.</p>
+        <p>The report estimated 22 of 24 points complete for the Windows editor and library, and 15 of 20 for on-demand AI. Shared storage and iPhone UI and testing together accounted for <strong>32 of the 51 points still to do</strong>. That made continuing one draft on another device the next design priority.</p>
         <dl class="workbench-scorecard">
           <div>
             <dt>Weighted progress estimate</dt>
@@ -167,13 +167,13 @@
       <h2 id="next">6/7. What I still need to test</h2>
       <div class="workbench-copy">
         <h3>Pick up the same draft on another device</h3>
-        <p>The next acceptance test is to write on Windows, continue the same draft on an iPhone over cellular data, and confirm the edit back on Windows. I plan to compare the time it takes to resume, the number of copy-and-paste steps, and any lost or misdirected edits.</p>
+        <p>The next acceptance test is to write on Windows, <strong>continue the same draft on an iPhone over cellular data</strong>, and confirm the edit back on Windows. I plan to compare the time it takes to resume, the number of copy-and-paste steps, and any lost or misdirected edits.</p>
         <dl class="workbench-decisions">
           <div><dt>Drafts and AI history were stored separately.</dt><dd>Sync drafts and revisions first, then decide whether to sync AI history.</dd></div>
           <div><dt>An answer could be inserted into a different draft after switching documents.</dt><dd>Bind insertion to the draft that was open at the time of the question and show its name.</dd></div>
           <div><dt>Literary interpretation could use nearby text when it could not match the English.</dt><dd>Show the passage being used and let me change or skip it.</dd></div>
         </dl>
-        <p>This case study stops at the midterm. Cross-device editing and iPhone testing were still pending. I’ll add the next iteration and its results once I have them.</p>
+        <p>This case study stops at the midterm. <strong>Cross-device editing and iPhone testing were still pending</strong>. I’ll add the next iteration and its results once I have them.</p>
       </div>
     </section>
 
@@ -191,19 +191,19 @@
       <div class="workbench-copy">
         <div class="workbench-reflection-point">
   <h3>Make iterations easier to manage</h3>
-          <p>I kept the brief, feedback, and build notes in one Codex chat. Next time, I’d keep a stable baseline and use a Git branch and a focused chat for each experiment so I can compare changes and iterate faster.</p>
+          <p>I kept the brief, feedback, and build notes in one Codex chat. Next time, I’d keep a stable baseline and <strong>use a Git branch and a focused chat for each experiment</strong> so I can compare changes and iterate faster.</p>
         </div>
         <div class="workbench-reflection-point">
   <h3>Find the right amount of structure</h3>
-          <p>I started with a brief, but during development I often asked for features as I thought of them and kept the documentation light. That worked well enough for a personal tool. It left me with an open question: can AI make this looser way of building sustainable, and when would clearer documentation help? I want to test that in future projects.</p>
+          <p>I started with a brief, but during development I often asked for features as I thought of them and kept the documentation light. That worked well enough for a personal tool. It left me with an open question: <strong>can AI make this looser way of building sustainable</strong>, and when would clearer documentation help? I want to test that in future projects.</p>
         </div>
         <div class="workbench-reflection-point">
   <h3>Ground AI-assisted design in user research</h3>
-          <p>My own workflow gave TTA a starting point. On a project for other people, I’d talk with users, observe how they work, and test the prototype with them. Those findings would help me define who I’m designing for, what they need, and how I’ll know the design helps. That clarity also changes how I can work with AI.</p>
+          <p>My own workflow gave TTA a starting point. On a project for other people, I’d <strong>talk with users, observe how they work, and test the prototype with them</strong>. Those findings would help me define who I’m designing for, what they need, and how I’ll know the design helps. That clarity also changes how I can work with AI.</p>
         </div>
         <div class="workbench-reflection-point">
   <h3>Use voice to move faster once the need is clear</h3>
-          <p>At this stage, I give nearly all my revision feedback to Codex by voice. It feels faster when I know who I’m designing for, what they need, and how the interaction should behave. I can describe the change as I would to a colleague, then review what comes back.</p>
+          <p>At this stage, I <strong>give nearly all my revision feedback to Codex by voice</strong>. It feels faster when I know who I’m designing for, what they need, and how the interaction should behave. I can describe the change as I would to a colleague, then review what comes back.</p>
           <p>That makes me wonder whether, as AI improves, everyday conversation will be enough for more of this work, and when a structured prompt will still help. User research can give that conversation a grounding in real needs. Voice is how I communicate those needs quickly once I understand them.</p>
         </div>
       </div>

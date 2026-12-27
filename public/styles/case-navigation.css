@@ -1,3 +1,7 @@
+#container nav[aria-label="Main navigation"] {
+  background-color: #fafafa;
+}
+
 .case-navigation {
   position: fixed;
   z-index: 9998;
@@ -31,7 +35,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-.case-navigation a:hover { background-color: #eeebe8; }
+@media (hover: hover) and (pointer: fine) {
+  .case-navigation a:hover { background-color: #eeebe8; }
+}
 .case-navigation a[aria-current="location"] {
   background-color: #a83116;
   color: #fff;

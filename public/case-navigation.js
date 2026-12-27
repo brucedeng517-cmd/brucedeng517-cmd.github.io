@@ -34,8 +34,9 @@ if (headings.length) {
   function markCurrentSection() {
     frame = undefined;
     const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    const readingLine = scrollOffset + Math.min(window.innerHeight * 0.15, 96);
     const current = atBottom ? targets.at(-1) : targets.findLast(
-      ({ element }) => element.getBoundingClientRect().top <= scrollOffset + 4,
+      ({ element }) => element.getBoundingClientRect().top <= readingLine,
     );
     if (active === current) return;
     active?.link.removeAttribute('aria-current');

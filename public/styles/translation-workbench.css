@@ -115,6 +115,7 @@
 .workbench-copy { display: grid; gap: 16px; }
 .workbench-copy h3 { font: 700 1em/normal "Outfit:Bold", sans-serif; }
 .workbench-copy p, .workbench-copy dd { color: var(--workbench-muted); }
+.workbench-copy p strong { color: var(--workbench-accent); font-family: "Atkinson Hyperlegible Next:Bold", sans-serif; font-weight: 700; }
 
 .workbench-flow { display: grid; gap: 8px; margin: 6px 0; padding-left: 1.35em; list-style: decimal; }
 .workbench-flow li::marker { color: var(--workbench-accent); }
