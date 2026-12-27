@@ -9,7 +9,7 @@
   <link rel="icon" href="/assets/images/23b3d9d61304bc0bde0e47893c0f0e8f8d2b0133.png">
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/course-planning-n-fonts.css">
-  <link rel="stylesheet" href="/styles/translation-workbench.css">
+  <link rel="stylesheet" href="/styles/translation-workbench.css?v=20261227">
   <script type="module" src="/site.js"></script>
 </head>
 <body class="workbench-page">
@@ -17,7 +17,7 @@
     <a href="/" data-hover-effect>← Back to home page</a>
     <a href="/about-n/" data-hover-effect>About Me</a>
   </nav>
-  <p class="workbench-wip"><abbr title="Work in progress">WIP</abbr></p>
+  <p class="workbench-wip">Work in progress</p>
   <main id="container" class="workbench-case">
     <span id="top"></span>
     <header class="workbench-hero">
@@ -26,20 +26,20 @@
         <h1>Designing a manual translation workflow and building it with AI</h1>
       </div>
       <dl class="workbench-meta">
-        <div><dt>Role</dt><dd>UX Designer</dd></div>
-        <div><dt>Status</dt><dd>WIP · Midterm review</dd></div>
+        <div><dt>My role</dt><dd>UX Designer and project lead</dd></div>
+        <div><dt>Status</dt><dd>Work in progress · Midterm review</dd></div>
         <div><dt>Tools</dt><dd>ChatGPT, Codex, Word</dd></div>
-        <div><dt>My work</dt><dd>Project brief, interaction design, AI-assisted implementation, midterm review</dd></div>
+        <div><dt>My work</dt><dd>Problem framing, interaction design, directing Codex, and midterm evaluation</dd></div>
       </dl>
     </header>
 
     <figure class="workbench-figure workbench-figure--hero">
       <div class="workbench-media">
-        <a href="/assets/workbench/translation-demo.webp" aria-label="View the full-size workbench screenshot">
-          <img src="/assets/workbench/translation-demo.webp" width="1440" height="920" alt="The workbench with a fictional draft, an English question, and an illustrative explanation side by side">
+        <a href="/assets/workbench/translation-demo-en.webp" aria-label="View the full-size workbench screenshot">
+          <img src="/assets/workbench/translation-demo-en.webp" width="1440" height="920" alt="The workbench with a fictional draft, an English question, and an illustrative explanation side by side">
         </a>
       </div>
-      <figcaption>↑ The later Windows build with a fictional draft, question, and illustrative answer prepared for this demo.</figcaption>
+      <figcaption>↑ The later Windows build with an English rendering of a sample draft, question, and illustrative answer prepared for this demo.</figcaption>
     </figure>
 
     <section class="workbench-section" aria-labelledby="context">
@@ -62,19 +62,19 @@
       <h2 id="build">2/6. Designing with Codex</h2>
       <div class="workbench-copy">
         <h3>Describe the interaction I wanted to be able to perform</h3>
-        <p>I gave Codex the brief and used the Windows build to refine it. Once the editor and ChatGPT panel were side by side, I could see where my attention still broke. In the conversation below, I asked for a configurable key to move between the draft and the question field, plus a way to append a translation to the existing draft at my request.</p>
+        <p>As the UX designer, I defined when AI should enter the workflow, what should stay under the translator’s control, and how the editor should return focus. I gave Codex the brief and used the Windows build to refine it. Once the editor and ChatGPT panel were side by side, I could see where my attention still broke. In the conversation below, I asked for a configurable key to move between the draft and the question field, plus a way to append a translation to the existing draft at my request.</p>
         <p>I found the original shortcut hard to discover and awkward to press. I asked for a simpler default and described the sequence from moving focus, to sending with Enter, to bringing a translation back with a separate action. Later, I asked Codex to separate the literal translation from the explanation so that appending it would keep the draft focused.</p>
-        <p>I set the workflow, described what each action should do, and gave feedback on what I could find and use. Codex implemented the changes. The midterm report records Sol Medium as the primary coding model during the two-day period it measured.</p>
+        <p>My role was to turn friction I experienced into interaction requirements, review the build, and decide what to change. Codex helped implement the interface and made it possible for me to try those decisions in a working prototype. The midterm report records Sol Medium as the primary coding model during the two-day period it measured.</p>
       </div>
     </section>
 
     <figure class="workbench-figure">
       <div class="workbench-media">
-        <a href="/assets/workbench/codex-shortcut-request.webp" aria-label="View my original request to Codex">
-          <img src="/assets/workbench/codex-shortcut-request.webp" width="1512" height="332" loading="lazy" alt="My original message asks Codex for a configurable shortcut between the draft and question fields and a way to append the translation.">
+        <a href="/assets/workbench/codex-shortcut-request-en.webp" aria-label="View the English translation of my request to Codex">
+          <img src="/assets/workbench/codex-shortcut-request-en.webp" width="1512" height="224" loading="lazy" alt="My original message asks Codex for a configurable shortcut between the draft and question fields and a way to append the translation.">
         </a>
       </div>
-      <figcaption>↑ Original Codex conversation. I described the interruption and the two actions that would let me keep writing.</figcaption>
+      <figcaption>↑ English translation of my Codex request for a focus shortcut and a way to append the translation.</figcaption>
     </figure>
 
     <section class="workbench-section" aria-labelledby="iterations">
@@ -88,17 +88,17 @@
 
     <figure class="workbench-figure">
       <div class="workbench-media">
-        <a href="/assets/workbench/early-prototype-original.png" aria-label="View the original photo of the early prototype">
-          <img src="/assets/workbench/early-prototype-restored.png" width="1448" height="1086" loading="lazy" alt="Early Chinese-language prototype with a draft on the left and a completed answer on the right">
+        <a href="/assets/workbench/early-prototype-en.png" aria-label="View the English rendering of my early prototype photo">
+          <img src="/assets/workbench/early-prototype-en.png" width="1448" height="1086" loading="lazy" alt="English rendering of the early prototype with a draft on the left and a completed answer on the right">
         </a>
       </div>
-      <figcaption>↑ My photo of the early two-pane prototype, restored with AI for legibility. Click to see the original photo.</figcaption>
+      <figcaption>↑ English rendering of my original screen photo. AI was used to restore legibility and translate the interface text.</figcaption>
     </figure>
 
     <figure class="workbench-figure">
       <div class="workbench-media">
-        <a href="/assets/workbench/draft-editor.webp" aria-label="View the full-size draft editor screenshot">
-          <img src="/assets/workbench/draft-editor.webp" width="1440" height="800" loading="lazy" alt="Later workbench with the draft library and writing surface, with the AI panel closed">
+        <a href="/assets/workbench/draft-editor-en.webp" aria-label="View the full-size draft editor screenshot">
+          <img src="/assets/workbench/draft-editor-en.webp" width="1440" height="920" loading="lazy" alt="Later workbench with the draft library and writing surface, with the AI panel closed">
         </a>
       </div>
       <figcaption>↑ Later Windows build, captured with sample text. Closing the AI panel leaves the draft and library available.</figcaption>
@@ -119,6 +119,8 @@
         <h3>Turn a status table into a decision brief</h3>
         <p>I asked AI to compare the build with the original plan. The first report used tables. I asked for all 17 items to remain traceable and for an overview that accounted for the different amounts of work behind each item.</p>
         <p>In the revised report, I put progress and the next acceptance test up front. Findings were paired with design decisions, and the detailed scorecard and estimation method moved to the appendices. I recorded development hours and model usage separately from progress so neither read as evidence of product outcomes.</p>
+        <p>I used two measures in the report. The original-plan scorecard tracked 17 items and distinguished available functionality from partial work and items still to validate. The effort estimate weighted implementation, integration, and testing across six packages and counted shared work once. The 49% measures estimated delivery effort for the personal release. Learning gains and usability for other translators remain unmeasured.</p>
+        <p>The report estimated 22 of 24 points complete for the Windows editor and library, and 15 of 20 for on-demand AI. Shared storage and iPhone UI and testing together accounted for 32 of the 51 points still to do. That made continuing one draft on another device the next design priority.</p>
         <dl class="workbench-scorecard">
           <div>
             <dt>Weighted progress estimate</dt>
@@ -134,11 +136,29 @@
 
     <figure class="workbench-figure">
       <div class="workbench-media">
-        <a href="/assets/workbench/codex-report-feedback.webp" aria-label="View my original feedback on the midterm report">
-          <img src="/assets/workbench/codex-report-feedback.webp" width="1512" height="280" loading="lazy" alt="My original feedback asks for a clearer visualization of progress that weighs completed and remaining work.">
+        <a href="/assets/workbench/codex-report-feedback-en.webp" aria-label="View the English translation of my feedback on the midterm report">
+          <img src="/assets/workbench/codex-report-feedback-en.webp" width="1512" height="176" loading="lazy" alt="My original feedback asks for a clearer visualization of progress that weighs completed and remaining work.">
         </a>
       </div>
-      <figcaption>↑ Original Codex conversation. I asked for a progress visualization based on the effort behind each item.</figcaption>
+      <figcaption>↑ English translation of my request to visualize progress based on the effort behind each item.</figcaption>
+    </figure>
+
+    <figure class="workbench-figure">
+      <div class="workbench-media">
+        <a href="/assets/workbench/midterm-progress.png" aria-label="View the full-size report figure">
+          <img src="/assets/workbench/midterm-progress.png" width="1360" height="870" loading="lazy" alt="Midterm report overview showing 49 percent weighted delivery and a planned Windows to iPhone and back acceptance test">
+        </a>
+      </div>
+      <figcaption>↑ Midterm report overview. I used the estimated progress and planned acceptance test to anchor the review.</figcaption>
+    </figure>
+
+    <figure class="workbench-figure">
+      <div class="workbench-media">
+        <a href="/assets/workbench/midterm-impact-effort.png" aria-label="View the full-size report figure">
+          <img src="/assets/workbench/midterm-impact-effort.png" width="1360" height="925" loading="lazy" alt="Impact and remaining effort matrix. Shared storage and iPhone testing scored 5 out of 5 on impact and had 20 and 12 points of effort remaining.">
+        </a>
+      </div>
+      <figcaption>↑ Midterm report impact versus effort. I kept shared storage and iPhone testing at the top of the list despite their higher remaining effort.</figcaption>
     </figure>
 
     <section class="workbench-section" aria-labelledby="next">
@@ -154,6 +174,15 @@
         <p>This case study stops at the midterm. Cross-device editing and iPhone testing were still pending. I’ll add the next iteration and its results once I have them.</p>
       </div>
     </section>
+
+    <figure class="workbench-figure">
+      <div class="workbench-media">
+        <a href="/assets/workbench/midterm-roadmap.png" aria-label="View the full-size report figure">
+          <img src="/assets/workbench/midterm-roadmap.png" width="1360" height="462" loading="lazy" alt="Three steps planned at midterm: continue one draft on two devices, confirm the AI destination and context, then prioritize mobile features after the trial.">
+        </a>
+      </div>
+      <figcaption>↑ Midterm report roadmap. The release sequence was planned at midterm and remains open for validation.</figcaption>
+    </figure>
 
     <footer class="workbench-footer">
       <a href="#top" data-hover-effect>↑ Back to top</a>
