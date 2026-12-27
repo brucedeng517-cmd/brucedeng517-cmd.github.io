@@ -27,6 +27,23 @@
   font: 700 20px/1.25 "Outfit:Bold", sans-serif;
 }
 
+.workbench-wip {
+  position: fixed;
+  z-index: 9998;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  padding: 7px 12px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background-color: #fafafa;
+  color: var(--workbench-accent);
+  font: 700 13px/1 "Outfit:Bold", sans-serif;
+  letter-spacing: .08em;
+  pointer-events: none;
+}
+
+.workbench-wip abbr { text-decoration: none; }
+
 .workbench-hero { display: grid; gap: var(--workbench-hero-gap); }
 .workbench-kicker {
   margin-bottom: 8px;
