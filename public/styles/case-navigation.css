@@ -1,4 +1,4 @@
-#container nav[aria-label="Main navigation"] {
+nav[data-case-header] {
   background-color: #fafafa;
 }
 

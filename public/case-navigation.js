@@ -26,6 +26,7 @@ if (headings.length) {
   document.body.insertBefore(nav, document.querySelector('#container'));
 
   const root = document.documentElement;
+  const headers = [...document.querySelectorAll('[data-case-header]')];
   let targets = [];
   let active;
   let frame;
@@ -50,9 +51,7 @@ if (headings.length) {
   }
 
   function updateLayout() {
-    const mainNav = [...document.querySelectorAll('nav[aria-label="Main navigation"]')].find(
-      (element) => element.getClientRects().length,
-    );
+    const mainNav = headers.find((element) => element.getClientRects().length);
     nav.style.setProperty('--main-nav-bottom', `${mainNav?.getBoundingClientRect().bottom ?? 0}px`);
     scrollOffset = Math.ceil(nav.getBoundingClientRect().bottom) + 20;
     root.style.setProperty('--case-scroll-offset', `${scrollOffset}px`);
@@ -87,6 +86,9 @@ if (headings.length) {
     });
   }
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  const headerLayout = new ResizeObserver(updateLayout);
+  for (const header of headers) headerLayout.observe(header, { box: 'border-box' });
+  headerLayout.observe(nav, { box: 'border-box' });
   window.addEventListener('resize', updateLayout);
   window.addEventListener('pageshow', updateLayout);
 }
