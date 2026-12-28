@@ -1290,3 +1290,25 @@ body { background-color: #fafafa; }
 #container [data-layout="1920"].css-kwxobl, #container [data-layout="1920"] .css-kwxobl { grid-template-columns: repeat(4, minmax(0px, 1fr)); grid-template-rows: repeat(1, fit-content(100%)); gap: 64px 48px; }
 #container [data-layout="1920"].css-ehczb4, #container [data-layout="1920"] .css-ehczb4 { position: relative; flex-shrink: 0; grid-area: 1 / 1 / auto / span 4; place-self: flex-start stretch; padding-bottom: 120px; display: flex; flex-direction: column; align-items: flex-start; gap: 160px; }
 #container [data-layout="1920"].css-mojsb5, #container [data-layout="1920"] .css-mojsb5 { position: relative; padding-top: 160px; padding-left: 64px; padding-right: 64px; display: grid; }
+
+.incident-ai-note {
+  max-width: 54rem;
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-left: 4px solid #a83116;
+  background: #f6eae5;
+  color: #2b2b2b;
+  font: 16px/1.45 "Atkinson Hyperlegible Next:Regular", sans-serif;
+}
+.incident-ai-note-title {
+  margin-bottom: 6px;
+  color: #a83116;
+  font: 700 clamp(19px, 1.8vw, 25px)/1.2 "Outfit:Bold", sans-serif;
+}
+.incident-ai-note p + p + p { margin-top: 10px; }
+
+.incident-ai-note a {
+  color: #a83116;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}

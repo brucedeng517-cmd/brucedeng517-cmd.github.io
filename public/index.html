@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>html { background: #fafafa; }</style>
   <meta name="description" content="Xianglong (Bruce) Deng, a product designer passionate about learning new things and building empathy with stakeholders and clients in interdisciplinary work settings.">
   <meta name="robots" content="noindex">
   <meta property="og:title" content="Bruce Deng | Product Designer">
@@ -11,69 +12,117 @@
   <title>Bruce Deng | Product Designer</title>
   <link rel="icon" href="/assets/images/23b3d9d61304bc0bde0e47893c0f0e8f8d2b0133.png">
   <link rel="stylesheet" href="/styles/base.css">
+  <link rel="preload" href="/learning-log.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="/styles/index-fonts.css">
-  <link rel="stylesheet" href="/styles/index.css?v=20261227">
+  <link rel="stylesheet" href="/styles/index.css?v=editorial">
+  <link rel="stylesheet" href="/styles/exploration-log.css?v=three-log-previews">
+  <link rel="stylesheet" href="/styles/home-cases.css?v=small-menu">
+  <script>
+    window.addEventListener('pagereveal', (event) => {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('exploration-closing'));
+        sessionStorage.removeItem('exploration-closing');
+        if (!event.viewTransition || !saved || Date.now() - saved.time >= 10000 ||
+            saved.insets?.length !== 4 || !saved.insets.every(Number.isFinite)) return;
+
+        const root = document.documentElement;
+        ['top', 'right', 'bottom', 'left'].forEach((side, index) => {
+          root.style.setProperty('--exploration-clip-' + side, saved.insets[index] + '%');
+        });
+        root.classList.add('exploration-rules-closing');
+        event.viewTransition.finished.then(() => root.classList.remove('exploration-rules-closing'));
+      } catch {
+        // The return link still works when storage is unavailable.
+      }
+    });
+  </script>
   <script type="module" src="/site.js"></script>
+  <script type="module" src="/home-cases.js?v=small-menu"></script>
+  <script type="module" src="/learning-log.js?v=three-log-previews"></script>
 </head>
 <body>
   <main id="container">
     <span id="top"></span>
     <!-- Original 375px layout -->
     <div data-layout="375" class="css-x4jy0b css-50jkpj css-s0eq0c">
-      <nav class="css-ukquzy css-86reuw css-ntwbjq" aria-label="Main navigation">
+      <nav class="css-ukquzy css-86reuw css-ntwbjq home-cases-nav" aria-label="Main navigation">
         <div class="css-vkpzlc css-lgypab css-f8p24q textContents" data-hover-effect style="transform:none">
           <p class="css-8zr56v css-jpsr3q">Bruce Deng</p>
         </div>
+        <details class="home-cases-menu">
+          <summary>Case Studies</summary>
+          <ul class="home-cases-options">
+            <li><a href="#case-01-375" data-case-jump="case-01">All Cases <span aria-hidden="true">↓</span></a></li>
+            <li><a href="#case-01-375" data-case-jump="case-01"><span class="home-cases-number">01</span> Translation Workbench</a></li>
+            <li><a href="#case-02-375" data-case-jump="case-02"><span class="home-cases-number">02</span> Sales Contract Creation App</a></li>
+            <li><a href="#case-03-375" data-case-jump="case-03"><span class="home-cases-number">03</span> User Management &amp; Auditing App</a></li>
+            <li><a href="#case-04-375" data-case-jump="case-04"><span class="home-cases-number">04</span> AI Incident Reporting App</a></li>
+            <li><a href="#case-05-375" data-case-jump="case-05"><span class="home-cases-number">05</span> Surgical Media Mgmt. App</a></li>
+            <li><a href="#case-06-375" data-case-jump="case-06"><span class="home-cases-number">06</span> SIAT Course Planning App</a></li>
+          </ul>
+        </details>
         <a class="css-vkpzlc css-yqbycr css-lgypab textContents" href="/about-n/" data-hover-effect style="transform:none">
           <p class="css-8zr56v css-jpsr3q">About Me</p>
         </a>
       </nav>
       <div class="css-x8unx1 css-paq0kv">
-        <div class="css-8abvhf css-v27th6 css-qqk9uk">
-          <div class="css-jzjyp1 css-paq0kv">
-            <div class="css-ygoqe6 css-n8r97t css-paq0kv">
-              <p class="css-nf5ac4 css-v27th6 css-ewacwc css-f8p24q textContents">Product Designer</p>
-              <div class="css-810q0y css-v27th6 css-paq0kv">
-                <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">Prev</p>
-                <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">@</p>
-                <a class="css-wc1msa css-lgypab css-pr50cg textContents" href="https://www.nutrien.com/" target="_blank" rel="noopener noreferrer" data-hover-effect style="transform:none">
-                  <p class="css-8zr56v css-jpsr3q css-3q6b3a">Nutrien</p>
-                </a>
-                <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">&amp;</p>
-                <a class="css-wc1msa css-lgypab css-pr50cg textContents" href="https://www.stryker.com/us/en/endoscopy.html" target="_blank" rel="noopener noreferrer" data-hover-effect style="transform:none">
-                  <p class="css-8zr56v css-jpsr3q css-3q6b3a">Stryker</p>
-                </a>
+        <div class="home-opening">
+          <div class="css-8abvhf css-v27th6 css-qqk9uk">
+            <div class="css-jzjyp1 css-paq0kv">
+              <div class="css-ygoqe6 css-n8r97t css-paq0kv">
+                <p class="css-nf5ac4 css-v27th6 css-ewacwc css-f8p24q textContents">Product Designer</p>
+                <div class="css-810q0y css-v27th6 css-paq0kv">
+                  <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">Prev</p>
+                  <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">@</p>
+                  <a class="css-wc1msa css-lgypab css-pr50cg textContents" href="https://www.nutrien.com/" target="_blank" rel="noopener noreferrer" data-hover-effect style="transform:none">
+                    <p class="css-8zr56v css-jpsr3q css-3q6b3a">Nutrien</p>
+                  </a>
+                  <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">&amp;</p>
+                  <a class="css-wc1msa css-lgypab css-pr50cg textContents" href="https://www.stryker.com/us/en/endoscopy.html" target="_blank" rel="noopener noreferrer" data-hover-effect style="transform:none">
+                    <p class="css-8zr56v css-jpsr3q css-3q6b3a">Stryker</p>
+                  </a>
+                </div>
               </div>
             </div>
+            <div class="css-x2na2z css-1tkuky css-f8p24q textContents">
+              <p>Reintroducing user-centered experience to management products in highly regulated environments.</p>
+              <p class="home-ai-intro-addendum">I’m currently in the early stages of exploring AI as a freelance product designer. I build and test prototypes to see where AI can help with everyday tasks.</p>
+            </div>
           </div>
-          <p class="css-x2na2z css-1tkuky css-f8p24q textContents">Reintroducing user-centered experience to management products in highly regulated environments</p>
+          <section class="exploration-feature" aria-label="Exploration Log" data-exploration-feature>
+            <span class="exploration-rule exploration-rule--top" aria-hidden="true"></span>
+            <span class="exploration-rule exploration-rule--bottom" aria-hidden="true"></span>
+            <h2 class="exploration-feature-masthead"><span class="exploration-transition-title">Exploration Log</span> <span class="exploration-feature-status" aria-label="Recent entries" hidden></span></h2>
+            <ol class="exploration-feature-entries" hidden></ol>
+            <a class="exploration-link" href="/exploration-log/" aria-label="View all Exploration Log entries">View All <span aria-hidden="true">→</span></a>
+          </section>
+          <article class="css-a8ch3n css-v27th6 css-paq0kv" id="case-01-375" data-case-anchor="case-01" tabindex="-1">
+            <figure class="workbench-home-media">
+              <img src="/assets/workbench/translation-demo-en.webp" width="1440" height="920" loading="lazy" alt="Translation Workbench with a draft and a ChatGPT question side by side">
+            </figure>
+            <div class="css-9uyk0n css-v27th6 css-paq0kv">
+              <div class="css-a8ck2f css-v27th6 css-paq0kv">
+                <div class="css-n8r9b9 css-v27th6 css-paq0kv">
+                  <p class="css-nf5ac4 css-spe97f css-7ojce2 textContents">01. Translation Workbench</p>
+                  <p class="css-y54o5a css-fm76zn css-7ojce2 textContents"><span class="css-jpsr3q">AI-assisted UX project</span><span class="home-workbench-status">Work in progress</span></p>
+                  <div class="css-vkpzlc css-v27th6 css-f1syd9 css-f8p24q textContents">
+                    <p class="css-8zr56v css-jpsr3q">Designing a manual translation workflow and building it with AI</p>
+                  </div>
+                </div>
+                <div class="css-a8ckre css-v27th6 css-paq0kv">
+                  <div class="css-y54o5a css-59rdls css-pp7jyx css-7ojce2 textContents">
+                    <p class="css-8zr56v css-jpsr3q">I defined the original UX brief, built a Windows workbench with Codex, and turned a midterm feature review into a plan for what to test next.</p>
+                  </div>
+                  <a class="css-wc1msa css-69i44f css-l2fqb7 textContents" href="/translation-workbench/" data-hover-effect>
+                    <p class="css-8zr56v css-jpsr3q">View Case →</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
-        <article class="css-a8ch3n css-v27th6 css-paq0kv">
-          <figure class="workbench-home-media">
-            <img src="/assets/workbench/translation-demo-en.webp" width="1440" height="920" loading="lazy" alt="Translation Workbench with a draft and a ChatGPT question side by side">
-          </figure>
-          <div class="css-9uyk0n css-v27th6 css-paq0kv">
-            <div class="css-a8ck2f css-v27th6 css-paq0kv">
-              <div class="css-n8r9b9 css-v27th6 css-paq0kv">
-                <p class="css-nf5ac4 css-spe97f css-7ojce2 textContents">01. Translation Workbench</p>
-                <p class="css-y54o5a css-fm76zn css-7ojce2 textContents"><span class="css-jpsr3q">AI-assisted UX project</span><span class="home-workbench-status">Work in progress</span></p>
-                <div class="css-vkpzlc css-v27th6 css-f1syd9 css-f8p24q textContents">
-                  <p class="css-8zr56v css-jpsr3q">Designing a manual translation workflow and building it with AI</p>
-                </div>
-              </div>
-              <div class="css-a8ckre css-v27th6 css-paq0kv">
-                <div class="css-y54o5a css-59rdls css-pp7jyx css-7ojce2 textContents">
-                  <p class="css-8zr56v css-jpsr3q">I defined the original UX brief, built a Windows workbench with Codex, and turned a midterm feature review into a plan for what to test next.</p>
-                </div>
-                <a class="css-wc1msa css-69i44f css-l2fqb7 textContents" href="/translation-workbench/" data-hover-effect>
-                  <p class="css-8zr56v css-jpsr3q">View Case →</p>
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
         <div class="css-o711nw css-wc1msa css-x0dbr"></div>
-        <div class="css-a8ch3n css-v27th6 css-paq0kv">
+        <div class="css-a8ch3n css-v27th6 css-paq0kv" id="case-02-375" data-case-anchor="case-02" tabindex="-1">
           <div class="css-a8ckre css-v27th6 css-paq0kv">
             <div class="css-jiqgvs css-wc1msa css-v27th6">
               <div class="css-phc9f9 css-trglf0">
@@ -108,7 +157,7 @@
           </div>
         </div>
         <div class="css-o711nw css-wc1msa css-x0dbr"></div>
-        <div class="css-a8ch3n css-v27th6 css-paq0kv">
+        <div class="css-a8ch3n css-v27th6 css-paq0kv" id="case-03-375" data-case-anchor="case-03" tabindex="-1">
           <div class="css-a8ckre css-v27th6 css-paq0kv">
             <div class="css-jeqx1h css-wc1msa css-v27th6">
               <div class="css-phc9f9 css-trglf0">
@@ -143,7 +192,7 @@
           </div>
         </div>
         <div class="css-o711nw css-wc1msa css-x0dbr"></div>
-        <div class="css-a8ch3n css-v27th6 css-paq0kv">
+        <div class="css-a8ch3n css-v27th6 css-paq0kv" id="case-04-375" data-case-anchor="case-04" tabindex="-1">
           <div class="css-zfhum9 css-v27th6 css-paq0kv">
             <div class="css-b9gf85 css-tw39ru css-ecw0lf">
               <div class="css-phc9f9 css-v2onrg">
@@ -163,7 +212,7 @@
                   </a>
                 </div>
                 <div class="css-vkpzlc css-v27th6 css-f1syd9 css-f8p24q textContents">
-                  <p class="css-8zr56v css-jpsr3q">Reshaping AI-Supported Mining Incident Reporting Through a User Experience Lens</p>
+                  <p class="css-8zr56v css-jpsr3q"><span class="home-outdated-ai">Earlier AI work · Outdated approach</span> Reshaping AI-Supported Mining Incident Reporting Through a User Experience Lens</p>
                 </div>
               </div>
               <div class="css-a8ckre css-v27th6 css-paq0kv">
@@ -178,7 +227,7 @@
           </div>
         </div>
         <div class="css-o711nw css-wc1msa css-x0dbr"></div>
-        <div class="css-a8ch3n css-v27th6 css-paq0kv">
+        <div class="css-a8ch3n css-v27th6 css-paq0kv" id="case-05-375" data-case-anchor="case-05" tabindex="-1">
           <div class="css-a8ckre css-v27th6 css-paq0kv">
             <div class="css-sgvte3 css-wc1msa css-v27th6">
               <div class="css-o7b50b css-trglf0"><img loading="lazy" alt="" src="/assets/images/ce169b19a3305778bc4bb65a515f28b207f2be38.png" srcset="/assets/images/ce169b19a3305778bc4bb65a515f28b207f2be38.png 4096w, /assets/images/ce169b19a3305778bc4bb65a515f28b207f2be38-512w.png 512w, /assets/images/ce169b19a3305778bc4bb65a515f28b207f2be38-1024w.png 1024w, /assets/images/ce169b19a3305778bc4bb65a515f28b207f2be38-1536w.png 1536w, /assets/images/ce169b19a3305778bc4bb65a515f28b207f2be38-2048w.png 2048w, /assets/images/ce169b19a3305778bc4bb65a515f28b207f2be38-2560w.png 2560w, /assets/images/ce169b19a3305778bc4bb65a515f28b207f2be38-3072w.png 3072w, /assets/images/ce169b19a3305778bc4bb65a515f28b207f2be38-3584w.png 3584w, /assets/images/ce169b19a3305778bc4bb65a515f28b207f2be38.png 4096w" sizes="auto,100vw" class="css-trglf0 css-pzgza4"></div>
@@ -211,7 +260,7 @@
           </div>
         </div>
         <div class="css-o711nw css-wc1msa css-x0dbr"></div>
-        <div class="css-a8ch3n css-v27th6 css-paq0kv">
+        <div class="css-a8ch3n css-v27th6 css-paq0kv" id="case-06-375" data-case-anchor="case-06" tabindex="-1">
           <div class="css-a8ckre css-v27th6 css-paq0kv">
             <div class="css-ae9e8u css-wc1msa css-v27th6">
               <div class="css-phc9f9 css-trglf0">
@@ -254,10 +303,22 @@
     </div>
     <!-- Original 800px layout -->
     <div data-layout="800" class="css-j6fti5 css-50jkpj css-s0eq0c">
-      <nav class="css-h7bjfa css-86reuw css-ntwbjq" aria-label="Main navigation">
+      <nav class="css-h7bjfa css-86reuw css-ntwbjq home-cases-nav" aria-label="Main navigation">
         <a class="css-vkpzlc css-yqbycr css-wddg9u textContents" href="#top" data-hover-effect style="transform: none">
           <p class="css-8zr56v css-jpsr3q">Bruce Deng</p>
         </a>
+        <details class="home-cases-menu">
+          <summary>Case Studies</summary>
+          <ul class="home-cases-options">
+            <li><a href="#case-01-800" data-case-jump="case-01">All Cases <span aria-hidden="true">↓</span></a></li>
+            <li><a href="#case-01-800" data-case-jump="case-01"><span class="home-cases-number">01</span> Translation Workbench</a></li>
+            <li><a href="#case-02-800" data-case-jump="case-02"><span class="home-cases-number">02</span> Sales Contract Creation App</a></li>
+            <li><a href="#case-03-800" data-case-jump="case-03"><span class="home-cases-number">03</span> User Management &amp; Auditing App</a></li>
+            <li><a href="#case-04-800" data-case-jump="case-04"><span class="home-cases-number">04</span> AI Incident Reporting App</a></li>
+            <li><a href="#case-05-800" data-case-jump="case-05"><span class="home-cases-number">05</span> Surgical Media Mgmt. App</a></li>
+            <li><a href="#case-06-800" data-case-jump="case-06"><span class="home-cases-number">06</span> SIAT Course Planning App</a></li>
+          </ul>
+        </details>
         <a class="css-vkpzlc css-yqbycr css-lgypab textContents" href="/about-n/" data-hover-effect style="transform: none">
           <p class="css-8zr56v css-jpsr3q">About Me</p>
         </a>
@@ -271,50 +332,62 @@
         </a>
       </div>
       <div class="css-x8uky9 css-paq0kv">
-        <div class="css-8abvhf css-v27th6 css-wp5tew">
-          <div class="css-jzjyp1 css-paq0kv">
-            <div class="css-ygoqe6 css-n8r97t css-paq0kv">
-              <p class="css-nf5ac4 css-v27th6 css-ewacwc css-f8p24q textContents">Product Designer</p>
-              <div class="css-810q0y css-v27th6 css-paq0kv">
-                <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">Prev</p>
-                <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">@</p>
-                <a class="css-wc1msa css-lgypab css-pr50cg textContents" href="https://www.nutrien.com/" target="_blank" rel="noopener noreferrer" data-hover-effect style="transform: none">
-                  <p class="css-8zr56v css-jpsr3q css-3q6b3a">Nutrien</p>
-                </a>
-                <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">&amp;</p>
-                <a class="css-wc1msa css-lgypab css-pr50cg textContents" href="https://www.stryker.com/us/en/endoscopy.html" target="_blank" rel="noopener noreferrer" data-hover-effect style="transform: none">
-                  <p class="css-8zr56v css-jpsr3q css-3q6b3a">Stryker</p>
-                </a>
-              </div>
-            </div>
-          </div>
-          <p class="css-avpxzf css-1tkuky css-f8p24q textContents">Reintroducing user-centered experience to management products in highly regulated environments</p>
-        </div>
-        <article class="css-a8ck2f css-v27th6 css-2gbjjk">
-          <div class="css-n8r97t css-v27th6 css-paq0kv">
-            <figure class="workbench-home-media">
-              <img src="/assets/workbench/translation-demo-en.webp" width="1440" height="920" loading="lazy" alt="Translation Workbench with a draft and a ChatGPT question side by side">
-            </figure>
-            <div class="css-jvpnk3 css-v27th6 css-paq0kv">
-              <p class="css-nf5ac4 css-spe97f css-7ojce2 textContents">01. Translation Workbench</p>
-              <p class="css-y54o5a css-fm76zn css-7ojce2 textContents"><span class="css-jpsr3q">AI-assisted UX project</span><span class="home-workbench-status">Work in progress</span></p>
-            </div>
-          </div>
-          <div class="css-9uyk0n css-v27th6 css-paq0kv">
-            <div class="css-7nem6b css-v27th6 css-paq0kv">
-              <p class="css-ulxpog css-i5grtx css-ewacwc css-f8p24q textContents">Designing a manual translation workflow and building it with AI</p>
-              <div class="css-pbatua css-2fgpwh css-paq0kv">
-                <div class="css-y54o5a css-59rdls css-pp7jyx css-7ojce2 textContents">
-                  <p class="css-8zr56v css-jpsr3q">I defined the original UX brief, built a Windows workbench with Codex, and turned a midterm feature review into a plan for what to test next.</p>
+        <div class="home-opening">
+          <div class="css-8abvhf css-v27th6 css-wp5tew">
+            <div class="css-jzjyp1 css-paq0kv">
+              <div class="css-ygoqe6 css-n8r97t css-paq0kv">
+                <p class="css-nf5ac4 css-v27th6 css-ewacwc css-f8p24q textContents">Product Designer</p>
+                <div class="css-810q0y css-v27th6 css-paq0kv">
+                  <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">Prev</p>
+                  <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">@</p>
+                  <a class="css-wc1msa css-lgypab css-pr50cg textContents" href="https://www.nutrien.com/" target="_blank" rel="noopener noreferrer" data-hover-effect style="transform: none">
+                    <p class="css-8zr56v css-jpsr3q css-3q6b3a">Nutrien</p>
+                  </a>
+                  <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">&amp;</p>
+                  <a class="css-wc1msa css-lgypab css-pr50cg textContents" href="https://www.stryker.com/us/en/endoscopy.html" target="_blank" rel="noopener noreferrer" data-hover-effect style="transform: none">
+                    <p class="css-8zr56v css-jpsr3q css-3q6b3a">Stryker</p>
+                  </a>
                 </div>
-                <a class="css-wc1msa css-69i44f css-l2fqb7 textContents" href="/translation-workbench/" data-hover-effect>
-                  <p class="css-8zr56v css-jpsr3q">View Case →</p>
-                </a>
               </div>
             </div>
+            <div class="css-avpxzf css-1tkuky css-f8p24q textContents">
+              <p>Reintroducing user-centered experience to management products in highly regulated environments.</p>
+              <p class="home-ai-intro-addendum">I’m currently in the early stages of exploring AI as a freelance product designer. I build and test prototypes to see where AI can help with everyday tasks.</p>
+            </div>
           </div>
-        </article>
-        <div class="css-a8ck2f css-v27th6 css-2gbjjk">
+          <section class="exploration-feature" aria-label="Exploration Log" data-exploration-feature>
+            <span class="exploration-rule exploration-rule--top" aria-hidden="true"></span>
+            <span class="exploration-rule exploration-rule--bottom" aria-hidden="true"></span>
+            <h2 class="exploration-feature-masthead"><span class="exploration-transition-title">Exploration Log</span> <span class="exploration-feature-status" aria-label="Recent entries" hidden></span></h2>
+            <ol class="exploration-feature-entries" hidden></ol>
+            <a class="exploration-link" href="/exploration-log/" aria-label="View all Exploration Log entries">View All <span aria-hidden="true">→</span></a>
+          </section>
+          <article class="css-a8ck2f css-v27th6 css-2gbjjk" id="case-01-800" data-case-anchor="case-01" tabindex="-1">
+            <div class="css-n8r97t css-v27th6 css-paq0kv">
+              <figure class="workbench-home-media">
+                <img src="/assets/workbench/translation-demo-en.webp" width="1440" height="920" loading="lazy" alt="Translation Workbench with a draft and a ChatGPT question side by side">
+              </figure>
+              <div class="css-jvpnk3 css-v27th6 css-paq0kv">
+                <p class="css-nf5ac4 css-spe97f css-7ojce2 textContents">01. Translation Workbench</p>
+                <p class="css-y54o5a css-fm76zn css-7ojce2 textContents"><span class="css-jpsr3q">AI-assisted UX project</span><span class="home-workbench-status">Work in progress</span></p>
+              </div>
+            </div>
+            <div class="css-9uyk0n css-v27th6 css-paq0kv">
+              <div class="css-7nem6b css-v27th6 css-paq0kv">
+                <p class="css-ulxpog css-i5grtx css-ewacwc css-f8p24q textContents">Designing a manual translation workflow and building it with AI</p>
+                <div class="css-pbatua css-2fgpwh css-paq0kv">
+                  <div class="css-y54o5a css-59rdls css-pp7jyx css-7ojce2 textContents">
+                    <p class="css-8zr56v css-jpsr3q">I defined the original UX brief, built a Windows workbench with Codex, and turned a midterm feature review into a plan for what to test next.</p>
+                  </div>
+                  <a class="css-wc1msa css-69i44f css-l2fqb7 textContents" href="/translation-workbench/" data-hover-effect>
+                    <p class="css-8zr56v css-jpsr3q">View Case →</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="css-a8ck2f css-v27th6 css-2gbjjk" id="case-02-800" data-case-anchor="case-02" tabindex="-1">
           <div class="css-n8r97t css-v27th6 css-paq0kv">
             <div class="css-kqhd5j css-wc1msa">
               <div aria-hidden="true" class="css-trglf0 css-r0azwh"><img alt="" src="/assets/images/ef9d10cfa77091098eb1492eb88b5d3448fab34e.png" srcset="/assets/images/ef9d10cfa77091098eb1492eb88b5d3448fab34e.png 2816w, /assets/images/ef9d10cfa77091098eb1492eb88b5d3448fab34e-512w.jpg 512w, /assets/images/ef9d10cfa77091098eb1492eb88b5d3448fab34e-1024w.jpg 1024w, /assets/images/ef9d10cfa77091098eb1492eb88b5d3448fab34e-1536w.jpg 1536w, /assets/images/ef9d10cfa77091098eb1492eb88b5d3448fab34e-2048w.jpg 2048w, /assets/images/ef9d10cfa77091098eb1492eb88b5d3448fab34e-2560w.jpg 2560w" sizes="100vw" class="css-ez8men css-trglf0 css-qhd53h"><div class="css-trglf0 css-r0azwh css-hf6oo6"></div></div>
@@ -350,7 +423,7 @@
             </div>
           </div>
         </div>
-        <div class="css-a8ck2f css-v27th6 css-2gbjjk">
+        <div class="css-a8ck2f css-v27th6 css-2gbjjk" id="case-03-800" data-case-anchor="case-03" tabindex="-1">
           <div class="css-n8r97t css-v27th6 css-paq0kv">
             <div class="css-kqhd5j css-wc1msa">
               <div aria-hidden="true" class="css-trglf0 css-r0azwh">
@@ -389,7 +462,7 @@
             </div>
           </div>
         </div>
-        <div class="css-a8ck2f css-v27th6 css-2gbjjk">
+        <div class="css-a8ck2f css-v27th6 css-2gbjjk" id="case-04-800" data-case-anchor="case-04" tabindex="-1">
           <div class="css-n8r97t css-v27th6 css-paq0kv">
             <div class="css-kqhd5j css-wc1msa">
               <div aria-hidden="true" class="css-trglf0 css-r0azwh"><img loading="lazy" alt="" src="/assets/images/ca608242e92ca823b1cbd274a153ef8581f18455.png" srcset="/assets/images/ca608242e92ca823b1cbd274a153ef8581f18455.png 1240w, /assets/images/ca608242e92ca823b1cbd274a153ef8581f18455-512w.jpg 512w, /assets/images/ca608242e92ca823b1cbd274a153ef8581f18455-1024w.jpg 1024w" sizes="auto,100vw" class="css-ez8men css-trglf0 css-qhd53h"><div class="css-trglf0 css-r0azwh css-hf6oo6"></div></div>
@@ -413,7 +486,7 @@
           </div>
           <div class="css-9uyk0n css-v27th6 css-paq0kv">
             <div class="css-7nem6b css-v27th6 css-paq0kv">
-              <p class="css-ulxpog css-i5grtx css-ewacwc css-f8p24q textContents">Reshaping AI-Supported Mining Incident Reporting Through a User Experience Lens</p>
+              <p class="css-ulxpog css-i5grtx css-ewacwc css-f8p24q textContents"><span class="home-outdated-ai">Earlier AI work · Outdated approach</span> Reshaping AI-Supported Mining Incident Reporting Through a User Experience Lens</p>
               <div class="css-pbatua css-2fgpwh css-paq0kv">
                 <div class="css-y54o5a css-59rdls css-pp7jyx css-7ojce2 textContents">
                   <p class="css-8zr56v css-jpsr3q">Through 3 rounds of testing and iteration within 2 weeks, I redesigned how AI was embedded in the incident reporting app to deliver meaningful value to end users in emergency scenarios.</p>
@@ -425,7 +498,7 @@
             </div>
           </div>
         </div>
-        <div class="css-a8ck2f css-v27th6 css-2gbjjk">
+        <div class="css-a8ck2f css-v27th6 css-2gbjjk" id="case-05-800" data-case-anchor="case-05" tabindex="-1">
           <div class="css-n8r97t css-v27th6 css-paq0kv">
             <div class="css-kqhd5j css-wc1msa">
               <div aria-hidden="true" class="css-trglf0 css-r0azwh"><img loading="lazy" alt="" src="/assets/images/6e77d1886779ff1e60b3087fd7e597c12d56e80b.png" srcset="/assets/images/6e77d1886779ff1e60b3087fd7e597c12d56e80b.png 1440w, /assets/images/6e77d1886779ff1e60b3087fd7e597c12d56e80b-512w.jpg 512w, /assets/images/6e77d1886779ff1e60b3087fd7e597c12d56e80b-1024w.jpg 1024w" sizes="auto,100vw" class="css-ez8men css-trglf0 css-qhd53h"><div class="css-trglf0 css-r0azwh css-hf6oo6"></div></div>
@@ -459,7 +532,7 @@
             </div>
           </div>
         </div>
-        <div class="css-a8ck2f css-v27th6 css-2gbjjk">
+        <div class="css-a8ck2f css-v27th6 css-2gbjjk" id="case-06-800" data-case-anchor="case-06" tabindex="-1">
           <div class="css-n8r97t css-v27th6 css-paq0kv">
             <div class="css-kqhd5j css-wc1msa">
               <div aria-hidden="true" class="css-trglf0 css-r0azwh"><img loading="lazy" alt="" src="/assets/images/da2b49ab1c3c5022d6d7a2ac8e3fdd29e3a69e24.png" srcset="/assets/images/da2b49ab1c3c5022d6d7a2ac8e3fdd29e3a69e24.png 1229w, /assets/images/da2b49ab1c3c5022d6d7a2ac8e3fdd29e3a69e24-512w.jpg 512w, /assets/images/da2b49ab1c3c5022d6d7a2ac8e3fdd29e3a69e24-1024w.jpg 1024w" sizes="auto,100vw" class="css-ez8men css-trglf0 css-qhd53h"><div class="css-trglf0 css-r0azwh css-hf6oo6"></div></div>
@@ -497,19 +570,34 @@
     </div>
     <!-- Original 1280px layout -->
     <div data-layout="1280" class="css-n6rgmr css-50jkpj css-nryhql">
-      <nav class="css-kg6646 css-86reuw css-ntwbjq" aria-label="Main navigation">
+      <nav class="css-kg6646 css-86reuw css-ntwbjq home-cases-nav" aria-label="Main navigation">
         <div class="css-vkpzlc css-lgypab css-f8p24q textContents" data-hover-effect style="transform: none">
           <p class="css-8zr56v css-jpsr3q">Bruce Deng</p>
         </div>
+        <details class="home-cases-menu">
+          <summary>Case Studies</summary>
+          <ul class="home-cases-options">
+            <li><a href="#case-01-1280" data-case-jump="case-01">All Cases <span aria-hidden="true">↓</span></a></li>
+            <li><a href="#case-01-1280" data-case-jump="case-01"><span class="home-cases-number">01</span> Translation Workbench</a></li>
+            <li><a href="#case-02-1280" data-case-jump="case-02"><span class="home-cases-number">02</span> Sales Contract Creation App</a></li>
+            <li><a href="#case-03-1280" data-case-jump="case-03"><span class="home-cases-number">03</span> User Management &amp; Auditing App</a></li>
+            <li><a href="#case-04-1280" data-case-jump="case-04"><span class="home-cases-number">04</span> AI Incident Reporting App</a></li>
+            <li><a href="#case-05-1280" data-case-jump="case-05"><span class="home-cases-number">05</span> Surgical Media Mgmt. App</a></li>
+            <li><a href="#case-06-1280" data-case-jump="case-06"><span class="home-cases-number">06</span> SIAT Course Planning App</a></li>
+          </ul>
+        </details>
         <a class="css-vkpzlc css-yqbycr css-lgypab textContents" href="/about-n/" data-hover-effect style="transform: none">
           <p class="css-8zr56v css-jpsr3q">About Me</p>
         </a>
       </nav>
       <div class="css-vp8tmy css-9321w1">
-        <div class="css-ovtpfx css-paq0kv">
+        <div class="css-ovtpfx css-paq0kv home-opening-desktop">
           <div class="css-sfyso7 css-v27th6 css-edgb9">
-            <p class="css-3z7op9 css-1tkuky css-f8p24q textContents">Reintroducing user-centered experience to management products in highly regulated environments</p>
-            <div class="css-i428fr css-paq0kv">
+            <div class="css-3z7op9 css-1tkuky css-f8p24q textContents home-introduction-copy">
+              <p>Reintroducing user-centered experience to management products in highly regulated environments.</p>
+              <p class="home-ai-intro-addendum">I’m currently in the early stages of exploring AI as a freelance product designer. I build and test prototypes to see where AI can help with everyday tasks.</p>
+            </div>
+            <div class="css-i428fr css-paq0kv home-designer-role">
               <p class="css-nf5ac4 css-v27th6 css-ewacwc css-f8p24q textContents">Product Designer</p>
               <div class="css-810q0y css-v27th6 css-paq0kv">
                 <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">Prev</p>
@@ -523,9 +611,16 @@
                 </a>
               </div>
             </div>
+            <section class="exploration-feature" aria-label="Exploration Log" data-exploration-feature>
+              <span class="exploration-rule exploration-rule--top" aria-hidden="true"></span>
+              <span class="exploration-rule exploration-rule--bottom" aria-hidden="true"></span>
+              <h2 class="exploration-feature-masthead"><span class="exploration-transition-title">Exploration Log</span> <span class="exploration-feature-status" aria-label="Recent entries" hidden></span></h2>
+              <ol class="exploration-feature-entries" hidden></ol>
+              <a class="exploration-link" href="/exploration-log/" aria-label="View all Exploration Log entries">View All <span aria-hidden="true">→</span></a>
+            </section>
           </div>
           <div class="css-x2d3xb css-v27th6 css-513ilk">
-            <article class="css-6rpehk css-8abvhf css-lw32um">
+            <article class="css-6rpehk css-8abvhf css-lw32um" id="case-01-1280" data-case-anchor="case-01" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">01. Translation Workbench</p>
@@ -552,7 +647,7 @@
                 </figure>
               </div>
             </article>
-            <div class="css-6rpehk css-8abvhf css-lw32um">
+            <div class="css-6rpehk css-8abvhf css-lw32um" id="case-02-1280" data-case-anchor="case-02" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">02. Sales Contract Creation App</p>
@@ -591,7 +686,7 @@
                 </div>
               </div>
             </div>
-            <div class="css-6rpehk css-8abvhf css-lw32um">
+            <div class="css-6rpehk css-8abvhf css-lw32um" id="case-03-1280" data-case-anchor="case-03" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">03. User Management &amp; Auditing App</p>
@@ -631,12 +726,12 @@
                 </div>
               </div>
             </div>
-            <div class="css-6rpehk css-8abvhf css-lw32um">
+            <div class="css-6rpehk css-8abvhf css-lw32um" id="case-04-1280" data-case-anchor="case-04" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">04. AI Incident Reporting App</p>
                   <div class="css-vkpzlc css-59rdls css-n9a8hl css-f8p24q textContents">
-                    <p class="css-8zr56v css-jpsr3q">Reshaping AI-Supported Mining Incident Reporting Through a User Experience Lens</p>
+                    <p class="css-8zr56v css-jpsr3q"><span class="home-outdated-ai">Earlier AI work · Outdated approach</span> Reshaping AI-Supported Mining Incident Reporting Through a User Experience Lens</p>
                   </div>
                 </div>
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
@@ -668,7 +763,7 @@
                 </div>
               </div>
             </div>
-            <div class="css-6rpehk css-8abvhf css-lw32um">
+            <div class="css-6rpehk css-8abvhf css-lw32um" id="case-05-1280" data-case-anchor="case-05" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">05. Surgical Media Mgmt. App</p>
@@ -703,7 +798,7 @@
                 </div>
               </div>
             </div>
-            <div class="css-6rpehk css-8abvhf css-lw32um">
+            <div class="css-6rpehk css-8abvhf css-lw32um" id="case-06-1280" data-case-anchor="case-06" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">06. SIAT Course Planning App</p>
@@ -752,19 +847,34 @@
     </div>
     <!-- Original 1600px layout -->
     <div data-layout="1600" class="css-n6rgmr css-50jkpj css-nryhql">
-      <nav class="css-kg6646 css-86reuw css-ntwbjq" aria-label="Main navigation">
+      <nav class="css-kg6646 css-86reuw css-ntwbjq home-cases-nav" aria-label="Main navigation">
         <div class="css-vkpzlc css-lgypab css-f8p24q textContents" data-hover-effect style="transform: none">
           <p class="css-8zr56v css-jpsr3q">Bruce Deng</p>
         </div>
+        <details class="home-cases-menu">
+          <summary>Case Studies</summary>
+          <ul class="home-cases-options">
+            <li><a href="#case-01-1600" data-case-jump="case-01">All Cases <span aria-hidden="true">↓</span></a></li>
+            <li><a href="#case-01-1600" data-case-jump="case-01"><span class="home-cases-number">01</span> Translation Workbench</a></li>
+            <li><a href="#case-02-1600" data-case-jump="case-02"><span class="home-cases-number">02</span> Sales Contract Creation App</a></li>
+            <li><a href="#case-03-1600" data-case-jump="case-03"><span class="home-cases-number">03</span> User Management &amp; Auditing App</a></li>
+            <li><a href="#case-04-1600" data-case-jump="case-04"><span class="home-cases-number">04</span> AI Incident Reporting App</a></li>
+            <li><a href="#case-05-1600" data-case-jump="case-05"><span class="home-cases-number">05</span> Surgical Media Mgmt. App</a></li>
+            <li><a href="#case-06-1600" data-case-jump="case-06"><span class="home-cases-number">06</span> SIAT Course Planning App</a></li>
+          </ul>
+        </details>
         <a class="css-vkpzlc css-yqbycr css-lgypab textContents" href="/about-n/" data-hover-effect style="transform: none">
           <p class="css-8zr56v css-jpsr3q">About Me</p>
         </a>
       </nav>
       <div class="css-vp8tmy css-qu92th">
-        <div class="css-fy2fd7 css-paq0kv">
+        <div class="css-fy2fd7 css-paq0kv home-opening-desktop">
           <div class="css-sfyso7 css-v27th6 css-edgb9">
-            <p class="css-3z7op9 css-1tkuky css-f8p24q textContents">Reintroducing user-centered experience to management products in highly regulated environments</p>
-            <div class="css-i428fr css-paq0kv">
+            <div class="css-3z7op9 css-1tkuky css-f8p24q textContents home-introduction-copy">
+              <p>Reintroducing user-centered experience to management products in highly regulated environments.</p>
+              <p class="home-ai-intro-addendum">I’m currently in the early stages of exploring AI as a freelance product designer. I build and test prototypes to see where AI can help with everyday tasks.</p>
+            </div>
+            <div class="css-i428fr css-paq0kv home-designer-role">
               <p class="css-nf5ac4 css-v27th6 css-ewacwc css-f8p24q textContents">Product Designer</p>
               <div class="css-810q0y css-v27th6 css-paq0kv">
                 <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">Prev</p>
@@ -778,9 +888,16 @@
                 </a>
               </div>
             </div>
+            <section class="exploration-feature" aria-label="Exploration Log" data-exploration-feature>
+              <span class="exploration-rule exploration-rule--top" aria-hidden="true"></span>
+              <span class="exploration-rule exploration-rule--bottom" aria-hidden="true"></span>
+              <h2 class="exploration-feature-masthead"><span class="exploration-transition-title">Exploration Log</span> <span class="exploration-feature-status" aria-label="Recent entries" hidden></span></h2>
+              <ol class="exploration-feature-entries" hidden></ol>
+              <a class="exploration-link" href="/exploration-log/" aria-label="View all Exploration Log entries">View All <span aria-hidden="true">→</span></a>
+            </section>
           </div>
           <div class="css-x2d3xb css-v27th6 css-513ilk">
-            <article class="css-6rpehk css-8abvhf css-lw32um">
+            <article class="css-6rpehk css-8abvhf css-lw32um" id="case-01-1600" data-case-anchor="case-01" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">01. Translation Workbench</p>
@@ -807,7 +924,7 @@
                 </figure>
               </div>
             </article>
-            <div class="css-6rpehk css-8abvhf css-lw32um">
+            <div class="css-6rpehk css-8abvhf css-lw32um" id="case-02-1600" data-case-anchor="case-02" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">02. Sales Contract Creation App</p>
@@ -846,7 +963,7 @@
                 </div>
               </div>
             </div>
-            <div class="css-6rpehk css-8abvhf css-lw32um">
+            <div class="css-6rpehk css-8abvhf css-lw32um" id="case-03-1600" data-case-anchor="case-03" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">03. User Management &amp; Auditing App</p>
@@ -886,12 +1003,12 @@
                 </div>
               </div>
             </div>
-            <div class="css-6rpehk css-8abvhf css-lw32um">
+            <div class="css-6rpehk css-8abvhf css-lw32um" id="case-04-1600" data-case-anchor="case-04" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">04. AI Incident Reporting App</p>
                   <div class="css-vkpzlc css-59rdls css-n9a8hl css-f8p24q textContents">
-                    <p class="css-8zr56v css-jpsr3q">Reshaping AI-Supported Mining Incident Reporting Through a User Experience Lens</p>
+                    <p class="css-8zr56v css-jpsr3q"><span class="home-outdated-ai">Earlier AI work · Outdated approach</span> Reshaping AI-Supported Mining Incident Reporting Through a User Experience Lens</p>
                   </div>
                 </div>
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
@@ -923,7 +1040,7 @@
                 </div>
               </div>
             </div>
-            <div class="css-6rpehk css-8abvhf css-lw32um">
+            <div class="css-6rpehk css-8abvhf css-lw32um" id="case-05-1600" data-case-anchor="case-05" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">05. Surgical Media Mgmt. App</p>
@@ -958,7 +1075,7 @@
                 </div>
               </div>
             </div>
-            <div class="css-6rpehk css-8abvhf css-lw32um">
+            <div class="css-6rpehk css-8abvhf css-lw32um" id="case-06-1600" data-case-anchor="case-06" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">06. SIAT Course Planning App</p>
@@ -1007,19 +1124,34 @@
     </div>
     <!-- Original 1920px layout -->
     <div data-layout="1920" class="css-mwchtr css-50jkpj css-l73adr">
-      <nav class="css-kg6646 css-86reuw css-ntwbjq" aria-label="Main navigation">
+      <nav class="css-kg6646 css-86reuw css-ntwbjq home-cases-nav" aria-label="Main navigation">
         <div class="css-vkpzlc css-lgypab css-f8p24q textContents" data-hover-effect style="transform: none">
           <p class="css-8zr56v css-jpsr3q">Bruce Deng</p>
         </div>
+        <details class="home-cases-menu">
+          <summary>Case Studies</summary>
+          <ul class="home-cases-options">
+            <li><a href="#case-01-1920" data-case-jump="case-01">All Cases <span aria-hidden="true">↓</span></a></li>
+            <li><a href="#case-01-1920" data-case-jump="case-01"><span class="home-cases-number">01</span> Translation Workbench</a></li>
+            <li><a href="#case-02-1920" data-case-jump="case-02"><span class="home-cases-number">02</span> Sales Contract Creation App</a></li>
+            <li><a href="#case-03-1920" data-case-jump="case-03"><span class="home-cases-number">03</span> User Management &amp; Auditing App</a></li>
+            <li><a href="#case-04-1920" data-case-jump="case-04"><span class="home-cases-number">04</span> AI Incident Reporting App</a></li>
+            <li><a href="#case-05-1920" data-case-jump="case-05"><span class="home-cases-number">05</span> Surgical Media Mgmt. App</a></li>
+            <li><a href="#case-06-1920" data-case-jump="case-06"><span class="home-cases-number">06</span> SIAT Course Planning App</a></li>
+          </ul>
+        </details>
         <a class="css-vkpzlc css-yqbycr css-lgypab textContents" href="/about-n/" data-hover-effect style="transform: none">
           <p class="css-8zr56v css-jpsr3q">About Me</p>
         </a>
       </nav>
       <div class="css-lu2394 css-d9itm9">
-        <div class="css-s2pkkv css-paq0kv">
+        <div class="css-s2pkkv css-paq0kv home-opening-desktop">
           <div class="css-sfyso7 css-v27th6 css-edgb9">
-            <p class="css-3z7op9 css-1tkuky css-f8p24q textContents">Reintroducing user-centered experience to management products in highly regulated environments</p>
-            <div class="css-ygoqe6 css-oxmdqi css-paq0kv">
+            <div class="css-3z7op9 css-1tkuky css-f8p24q textContents home-introduction-copy">
+              <p>Reintroducing user-centered experience to management products in highly regulated environments.</p>
+              <p class="home-ai-intro-addendum">I’m currently in the early stages of exploring AI as a freelance product designer. I build and test prototypes to see where AI can help with everyday tasks.</p>
+            </div>
+            <div class="css-ygoqe6 css-oxmdqi css-paq0kv home-designer-role">
               <p class="css-nf5ac4 css-v27th6 css-ewacwc css-f8p24q textContents">Product Designer</p>
               <div class="css-810q0y css-v27th6 css-paq0kv">
                 <p class="css-nf5ac4 css-nfzkua css-f8p24q textContents">Prev</p>
@@ -1033,9 +1165,16 @@
                 </a>
               </div>
             </div>
+            <section class="exploration-feature" aria-label="Exploration Log" data-exploration-feature>
+              <span class="exploration-rule exploration-rule--top" aria-hidden="true"></span>
+              <span class="exploration-rule exploration-rule--bottom" aria-hidden="true"></span>
+              <h2 class="exploration-feature-masthead"><span class="exploration-transition-title">Exploration Log</span> <span class="exploration-feature-status" aria-label="Recent entries" hidden></span></h2>
+              <ol class="exploration-feature-entries" hidden></ol>
+              <a class="exploration-link" href="/exploration-log/" aria-label="View all Exploration Log entries">View All <span aria-hidden="true">→</span></a>
+            </section>
           </div>
           <div class="css-x2bwx1 css-v27th6 css-513ilk">
-            <article class="css-772k6f css-8abvhf css-hwvgwd">
+            <article class="css-772k6f css-8abvhf css-hwvgwd" id="case-01-1920" data-case-anchor="case-01" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">01. Translation Workbench</p>
@@ -1062,7 +1201,7 @@
                 </figure>
               </div>
             </article>
-            <div class="css-772k6f css-8abvhf css-hwvgwd">
+            <div class="css-772k6f css-8abvhf css-hwvgwd" id="case-02-1920" data-case-anchor="case-02" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">02. Sales Contract Creation App</p>
@@ -1101,7 +1240,7 @@
                 </div>
               </div>
             </div>
-            <div class="css-772k6f css-8abvhf css-hwvgwd">
+            <div class="css-772k6f css-8abvhf css-hwvgwd" id="case-03-1920" data-case-anchor="case-03" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">03. User Management &amp; Auditing App</p>
@@ -1141,12 +1280,12 @@
                 </div>
               </div>
             </div>
-            <div class="css-772k6f css-8abvhf css-hwvgwd">
+            <div class="css-772k6f css-8abvhf css-hwvgwd" id="case-04-1920" data-case-anchor="case-04" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">04. AI Incident Reporting App</p>
                   <div class="css-vkpzlc css-59rdls css-n9a8hl css-f8p24q textContents">
-                    <p class="css-8zr56v css-jpsr3q">Reshaping AI-Supported Mining Incident Reporting Through a User Experience Lens</p>
+                    <p class="css-8zr56v css-jpsr3q"><span class="home-outdated-ai">Earlier AI work · Outdated approach</span> Reshaping AI-Supported Mining Incident Reporting Through a User Experience Lens</p>
                   </div>
                 </div>
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
@@ -1178,7 +1317,7 @@
                 </div>
               </div>
             </div>
-            <div class="css-772k6f css-8abvhf css-hwvgwd">
+            <div class="css-772k6f css-8abvhf css-hwvgwd" id="case-05-1920" data-case-anchor="case-05" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">05. Surgical Media Mgmt. App</p>
@@ -1213,7 +1352,7 @@
                 </div>
               </div>
             </div>
-            <div class="css-772k6f css-8abvhf css-hwvgwd">
+            <div class="css-772k6f css-8abvhf css-hwvgwd" id="case-06-1920" data-case-anchor="case-06" tabindex="-1">
               <div class="css-5daed1 css-gfszfx css-paq0kv">
                 <div class="css-a8ckre css-v27th6 css-paq0kv">
                   <p class="css-nf5ac4 css-abufop css-7ojce2 textContents">06. SIAT Course Planning App</p>

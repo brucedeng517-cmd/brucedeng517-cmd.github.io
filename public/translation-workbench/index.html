@@ -9,7 +9,7 @@
   <link rel="icon" href="/assets/images/23b3d9d61304bc0bde0e47893c0f0e8f8d2b0133.png">
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/course-planning-n-fonts.css">
-  <link rel="stylesheet" href="/styles/translation-workbench.css?v=midterm-scorecard">
+  <link rel="stylesheet" href="/styles/translation-workbench.css?v=case-footer">
   <link rel="stylesheet" href="/styles/case-navigation.css?v=translated-header">
   <script type="module" src="/site.js"></script>
   <script type="module" src="/case-navigation.js?v=translated-header"></script>
@@ -31,7 +31,7 @@
         <div><dt>My role</dt><dd>UX Designer and project lead</dd></div>
         <div><dt>Status</dt><dd>Work in progress · Midterm review</dd></div>
         <div><dt>Tools</dt><dd>ChatGPT, Codex, Word</dd></div>
-        <div><dt>My work</dt><dd>Problem framing, interaction design, directing Codex, and midterm evaluation</dd></div>
+        <div><dt>My work</dt><dd>Requirements, design priorities, directing Codex, and defining acceptance criteria</dd></div>
       </dl>
     </header>
 
@@ -47,10 +47,10 @@
     <section class="workbench-section" aria-labelledby="context">
       <h2 id="context">1/7. Goals and pain points</h2>
       <div class="workbench-copy">
-        <h3>Make it easier to stay with the book</h3>
-        <p>I started this project while translating an English novel into Chinese for myself. Translating by hand slowed me down enough to notice word choice, tone, and references. I wanted to enjoy reading in English, improve my command of the language, and learn how to use AI as part of my UX practice.</p>
-        <p>My setup split one task <strong>across a physical book, a Word draft, and ChatGPT</strong>. Whenever I was unsure of a phrase, I copied or typed it into ChatGPT, read the answer, and found my place in Word again. The process also kept me at my PC. I wanted to pick up the same draft on my iPhone when I had a few minutes to read.</p>
-        <p>I wrote the initial brief before implementation. It specified four reasons to ask AI for help: a word in context, a difficult sentence, feedback on my Chinese draft, and background on a literary reference. I <strong>kept the translation itself manual</strong> and scoped the first build to Windows.</p>
+        <h3>Keep the reading and translation decisions with the reader</h3>
+        <p>I started this project while translating an English novel into Chinese for myself. Working sentence by sentence is how I notice word choice, tone, and references. I wanted a tool that would protect that close reading while making it easier to ask for help when I got stuck.</p>
+        <p>My setup split one task <strong>across a physical book, a Word draft, and ChatGPT</strong>. Each question meant copying or typing text into ChatGPT, reading the answer, and finding my place in Word again. The setup also kept the draft on my PC when I wanted to continue reading on my iPhone.</p>
+        <p>In the original brief, I made <strong>manual translation with AI on request</strong> a product requirement. I defined four reasons to ask for help: understanding a word in context, working through a difficult sentence, getting feedback on my Chinese draft, and researching a literary reference. I would decide what to use and write the final translation myself. I scoped the first build to Windows so I could try that loop before taking on cross-device editing.</p>
         <ol class="workbench-flow" aria-label="Translation workflow from the initial brief">
           <li>Read the physical book</li>
           <li>Write a Chinese draft</li>
@@ -63,10 +63,10 @@
     <section class="workbench-section" aria-labelledby="build">
       <h2 id="build">2/7. Designing with Codex</h2>
       <div class="workbench-copy">
-        <h3>Describe the interaction I wanted to be able to perform</h3>
-        <p>As the UX designer, I <strong>defined when AI should enter the workflow</strong>, what should stay under the translator’s control, and how the editor should return focus. I gave Codex the brief and used the Windows build to refine it. Once the editor and ChatGPT panel were side by side, I could see where my attention still broke. In the conversation below, I asked for a configurable key to move between the draft and the question field, plus a way to append a translation to the existing draft at my request.</p>
-        <p>I found the original shortcut hard to discover and awkward to press. I asked for a simpler default and described the sequence from moving focus, to sending with Enter, to bringing a translation back with a separate action. Later, I asked Codex to <strong>separate the literal translation from the explanation</strong> so that appending it would keep the draft focused.</p>
-        <p>My role was to <strong>turn friction I experienced into interaction requirements</strong>, review the build, and decide what to change. Codex helped implement the interface and made it possible for me to try those decisions in a working prototype. The midterm report records Sol Medium as the primary coding model during the two-day period it measured.</p>
+        <h3>Turn a break in the workflow into a requirement</h3>
+        <p>As the UX designer and project lead, I wrote the brief, chose what to build first, and directed Codex using specific interactions. I defined <strong>when AI should enter the workflow, how I would get back to the draft, and what could be written into it</strong>. I used the Windows prototype to find where the interaction still interrupted my writing.</p>
+        <p>The original shortcut was hard to discover and awkward to press. I asked for a simpler default and described the sequence for Codex to implement: move focus to the question field, send with Enter, then return to the draft. I specified a separate action for appending a translation and asked Codex to <strong>keep the literal translation separate from the explanation</strong>, so I could use one without adding the other to the draft.</p>
+        <p>I checked those interactions in my own use of the prototype. For the midterm, I also used an independent code review to examine what happened when I switched drafts or when the app chose context automatically. I used the findings to write acceptance criteria for the next build.</p>
       </div>
     </section>
 
@@ -110,11 +110,12 @@
     </figure>
 
     <section class="workbench-section" aria-labelledby="available">
-      <h2 id="available">4/7. What works today</h2>
+      <h2 id="available">4/7. Windows prototype and evidence</h2>
       <div class="workbench-copy">
-        <h3>A Windows workbench for my own use</h3>
-        <p>I can write and manage drafts, import Word documents, switch the interface language, and use configurable shortcuts to move between the draft and the question field. When I ask AI for help, the workbench supports word meanings in context, sentence explanations, and <strong>an explicit action to append a literal translation</strong>.</p>
-        <p>The later build also offers draft suggestions and an option to use nearby text for literary interpretation. The midterm review treated both as partial. Comparison against the English source and verification of references still need work.</p>
+        <h3>Windows features reported as available</h3>
+        <p>The Windows build supported <strong>manual drafting, same-screen AI questions, word meanings in context, sentence explanations, and an explicit action to append a literal translation</strong>. I could also manage drafts, import Word documents, switch the interface language, and use configurable shortcuts. The midterm treated the wider desktop UX work as partial.</p>
+        <h3>Partial features and evidence from use</h3>
+        <p>The later build offered feedback on my Chinese draft and could include nearby draft text when asking about a literary passage. Comparison with the English source and verification of literary references were still open. The evidence from use was limited to my informal Windows checks of the drafting workflow and basic interface, including reading the draft and answer side by side and finding shortcut settings.</p>
       </div>
     </section>
 
@@ -122,18 +123,15 @@
       <h2 id="midterm">5/7. Midterm review</h2>
       <div class="workbench-copy">
         <h3>Turn a status table into a decision brief</h3>
-        <p>I asked AI to compare the build with the original plan. The first report used tables. I asked for all 17 items to remain traceable and for an overview that accounted for the different amounts of work behind each item.</p>
-        <p>In the revised report, I put progress and the next acceptance test up front. Findings were paired with design decisions, and the detailed scorecard and estimation method moved to the appendices. I recorded development hours and model usage separately from progress so neither read as evidence of product outcomes.</p>
-        <p>I used two measures in the report. The original-plan scorecard tracked 17 items and distinguished available functionality from partial work and items still to validate. The effort estimate weighted implementation, integration, and testing across six packages and counted shared work once. <strong>The 49% measures estimated delivery effort for the personal release</strong>. Learning gains and usability for other translators remain unmeasured.</p>
-        <p>The report estimated 22 of 24 points complete for the Windows editor and library, and 15 of 20 for on-demand AI. Shared storage and iPhone UI and testing together accounted for <strong>32 of the 51 points still to do</strong>. That made continuing one draft on another device the next design priority.</p>
+        <p>I asked AI to compare the Windows build with the original brief and kept all 17 items traceable. For the December 26, 2026 midterm, I put the next acceptance test and the decisions it would inform up front. I kept the detailed scorecard and estimation method in the appendices, and recorded development time and model usage separately.</p>
+        <p>The report used two measures for planning. The <strong>49% weighted development estimate</strong> accounted for relative implementation, integration, and testing effort across six work packages and counted shared work once. <strong>6 of 17</strong> original-plan items were reported as available at that point. The 17 items included goals, requirements, constraints, and milestones. Reading enjoyment, English learning gains, and usability for other translators remained unmeasured.</p>
+        <p>Shared storage and iPhone testing represented 32 of the 51 estimated points of remaining effort. I prioritized them because they would let me continue the same draft on another device, a goal from the original brief. I recorded that sequence and its acceptance checks in the next-stage decisions and in a retrospective product backlog.</p>
         <dl class="workbench-scorecard">
           <div>
-            <dt>Weighted progress estimate</dt>
-            <dd><strong>49%</strong><progress value="49" max="100" aria-label="Weighted progress estimate"></progress><span>A midterm planning estimate for the personal release, weighted by implementation, integration, and testing effort.</span></dd>
+            <dt>Weighted development estimate</dt><dd><strong>49%</strong><span>December 26 planning estimate for the personal release, weighted by implementation, integration, and testing effort.</span></dd>
           </div>
           <div>
-            <dt>Original plan items available</dt>
-            <dd><strong>6 of 17</strong><progress value="6" max="17" aria-label="Original plan items available"></progress><span>The count marked available in the midterm scorecard.</span></dd>
+            <dt>Original-plan items reported as available</dt><dd><strong>6 of 17</strong><span>Count from the December 26 scorecard. Items include goals, requirements, constraints, and milestones.</span></dd>
           </div>
         </dl>
       </div>
@@ -151,10 +149,10 @@
     <figure class="workbench-figure">
       <div class="workbench-media">
         <a href="/assets/workbench/midterm-progress.png" aria-label="View the full-size report figure">
-          <img src="/assets/workbench/midterm-progress.png" width="1360" height="870" loading="lazy" alt="Midterm report overview showing 49 percent weighted delivery and a planned Windows to iPhone and back acceptance test">
+          <img src="/assets/workbench/midterm-progress.png" width="1360" height="870" loading="lazy" alt="Midterm report overview showing a 49 percent weighted development estimate and a planned Windows to iPhone and back acceptance test">
         </a>
       </div>
-      <figcaption>↑ Midterm report overview. I used the estimated progress and planned acceptance test to anchor the review.</figcaption>
+      <figcaption>↑ December 26 midterm overview showing the weighted development estimate and the proposed acceptance test.</figcaption>
     </figure>
 
     <figure class="workbench-figure">
@@ -242,7 +240,7 @@
           <tr>
             <th scope="row"><span class="workbench-plan-reference">Constraint 3a</span>PC milestone</th>
             <td><span class="workbench-plan-status workbench-plan-status--available">Available</span></td>
-            <td>Windows shipped. Two days do not establish total build time.</td>
+            <td>Personal Windows build available. The two-day log covers only part of development.</td>
           </tr>
           <tr>
             <th scope="row"><span class="workbench-plan-reference">Constraint 3b</span>UI and mobile milestone</th>
@@ -264,16 +262,29 @@
     </section>
 
     <section class="workbench-section" aria-labelledby="next">
-      <h2 id="next">6/7. What I still need to test</h2>
+      <h2 id="next">6/7. Design decisions and acceptance tests</h2>
       <div class="workbench-copy">
-        <h3>Pick up the same draft on another device</h3>
-        <p>The next acceptance test is to write on Windows, <strong>continue the same draft on an iPhone over cellular data</strong>, and confirm the edit back on Windows. I plan to compare the time it takes to resume, the number of copy-and-paste steps, and any lost or misdirected edits.</p>
+        <h3>Three design decisions from an independent code review</h3>
+        <p>The review traced how the workbench chose an insertion target, selected context, and stored drafts and AI history. I used those findings to define what the next build should do and how I would check it.</p>
         <dl class="workbench-decisions">
-          <div><dt>Drafts and AI history were stored separately.</dt><dd>Sync drafts and revisions first, then decide whether to sync AI history.</dd></div>
-          <div><dt>An answer could be inserted into a different draft after switching documents.</dt><dd>Bind insertion to the draft that was open at the time of the question and show its name.</dd></div>
-          <div><dt>Literary interpretation could use nearby text when it could not match the English.</dt><dd>Show the passage being used and let me change or skip it.</dd></div>
+          <div>
+            <dt>1. Bind AI insertion to the draft that originated the question</dt>
+            <dd><p><strong>Review finding.</strong> The insert action used whichever draft was active when clicked. An answer requested in draft A could land in draft B after switching documents.</p>
+            <p><strong>Design decision and acceptance check.</strong> Link the answer to draft A when I ask the question and show its name before insertion. Ask in A, switch to B while waiting, and confirm that the action names and writes to A and leaves B untouched.</p></dd>
+          </div>
+          <div>
+            <dt>2. Show the context and let me change it</dt>
+            <dd><p><strong>Review finding.</strong> The English source was in a physical book. When the app could not find an English match in the Chinese draft, it could fall back to text near the cursor. That text could be unrelated to the question.</p>
+            <p><strong>Design decision and acceptance check.</strong> Show the draft name and the selected passage before sending. Let me change the selection or skip it for that question. Check one relevant match and one likely mismatch, and confirm I can spot and correct the wrong passage. Verifying literary references remains a separate task.</p></dd>
+          </div>
+          <div>
+            <dt>3. Prioritize draft sync and recovery across Windows and iPhone</dt>
+            <dd><p><strong>Review finding.</strong> Draft and folder backups had a different storage boundary from AI history, which stayed in the current browser. Continuing a translation depends first on getting back to the right draft and recovering edits if something goes wrong.</p>
+            <p><strong>Design decision and acceptance check.</strong> Sync the draft title, text, and revisions first. Write in a test draft on Windows, turn off Wi-Fi on an iPhone, continue on cellular, and verify both edits on Windows. Interrupt the connection and edit on both devices to check that the interface identifies the current version and pending changes and allows both edits to be recovered. Decide whether to sync AI history after trying a real chapter.</p></dd>
+          </div>
         </dl>
-        <p>This case study stops at the midterm. <strong>Cross-device editing and iPhone testing were still pending</strong>. I’ll add the next iteration and its results once I have them.</p>
+        <h3>What I’ll measure in the next trial</h3>
+        <p><strong>The iPhone, cellular, and recovery checks are still pending.</strong> I plan to try comparable passages with the current and proposed workflows and record time to resume, copy-and-paste steps, and any lost or misdirected edits. Those observations will help me decide whether AI history, mobile questions, or dictation should come next.</p>
       </div>
     </section>
 
@@ -311,7 +322,10 @@
 
     <footer class="workbench-footer">
       <a href="#top" data-hover-effect>↑ Back to top</a>
-      <a href="/contract-n/" data-hover-effect><span>Next Project:</span> Sales Contract Creation App →</a>
+      <a class="workbench-footer-next" href="/contract-n/" data-hover-effect style="--hover-opacity: 0.7">
+        <span class="workbench-footer-label">Next Project:</span>
+        <span class="workbench-footer-title">Sales Contract Creation App →</span>
+      </a>
     </footer>
   </main>
 </body>

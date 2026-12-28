@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>html { background: #fafafa; }</style>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Bruce Deng’s notes on design, AI-assisted prototyping, and what he learns by building.">
+  <title>Exploration Log | Bruce Deng</title>
+  <link rel="icon" href="/assets/images/23b3d9d61304bc0bde0e47893c0f0e8f8d2b0133.png">
+  <link rel="preload" href="/assets/fonts/Outfit_wght__2-english.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/AtkinsonHyperlegibleNext_wght__1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/learning-log.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/index-fonts.css">
+  <link rel="stylesheet" href="/styles/exploration-log.css?v=three-log-previews">
+  <script>
+    let incomingTransition;
+    let closePointer;
+    let closing = false;
+    let returnTimer;
+
+    function closeTarget(event) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = document.querySelector('[data-exploration-back]');
+      if (!link || link.contains(event.target)) return link;
+      if (!incomingTransition) return;
+      const { left, right, top, bottom } = link.getBoundingClientRect();
+      if (event.clientX >= left && event.clientX <= right &&
+          event.clientY >= top && event.clientY <= bottom) return link;
+    }
+
+    function returnHome(link) {
+      if (closing) return;
+      closing = true;
+      document.documentElement.classList.add('exploration-archive-closing');
+      incomingTransition?.skipTransition();
+
+      const home = new URL(link.href);
+      const nav = window.navigation;
+      const current = nav?.currentEntry;
+      const previous = nav?.canGoBack && current ? nav.entries()[current.index - 1] : undefined;
+      const previousUrl = previous?.url ? new URL(previous.url) : undefined;
+      if (previousUrl?.origin !== home.origin || previousUrl?.pathname !== home.pathname) {
+        location.assign(home.href);
+        return;
+      }
+
+      const openHome = () => {
+        if (returnTimer === undefined) return;
+        clearTimeout(returnTimer);
+        returnTimer = undefined;
+        location.assign(home.href);
+      };
+      returnTimer = setTimeout(openHome, 180);
+      nav.traverseTo(previous.key).committed.catch(openHome);
+    }
+
+    document.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || !closeTarget(event)) return;
+      closePointer = event.pointerId;
+    }, { capture: true });
+
+    document.addEventListener('pointercancel', (event) => {
+      if (closePointer === event.pointerId) closePointer = undefined;
+    }, { capture: true });
+
+    document.addEventListener('pointerup', (event) => {
+      if (closePointer !== event.pointerId) return;
+      closePointer = undefined;
+      const link = closeTarget(event);
+      if (link) returnHome(link);
+    }, { capture: true });
+
+    document.addEventListener('click', (event) => {
+      const link = closeTarget(event);
+      if (!link) return;
+      event.preventDefault();
+      returnHome(link);
+    }, { capture: true });
+
+    window.addEventListener('pagehide', () => {
+      clearTimeout(returnTimer);
+      returnTimer = undefined;
+    });
+
+    window.addEventListener('pageshow', () => {
+      closing = false;
+      closePointer = undefined;
+      document.documentElement.classList.remove('exploration-archive-closing');
+    });
+
+    let openingBounds;
+    window.addEventListener('pageswap', (event) => {
+      const destination = event.activation?.entry?.url;
+      if (!openingBounds || !destination) return;
+      const url = new URL(destination);
+      if (url.origin !== location.origin || url.pathname !== '/') return;
+
+      try {
+        sessionStorage.setItem('exploration-closing', JSON.stringify({ ...openingBounds, time: Date.now() }));
+      } catch {
+        // Links remain usable when storage is unavailable.
+      }
+    });
+
+    if (document.referrer === new URL('/', location.href).href &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const fadeIn = () => document.documentElement.classList.add('exploration-archive-enter');
+      if ('onpagereveal' in window) {
+        window.addEventListener('pagereveal', (event) => {
+          const transition = event.viewTransition;
+          incomingTransition = transition;
+          if (!transition) {
+            fadeIn();
+            return;
+          }
+
+          try {
+            const saved = JSON.parse(sessionStorage.getItem('exploration-opening'));
+            sessionStorage.removeItem('exploration-opening');
+            if (saved && Date.now() - saved.time < 10000 &&
+                saved.insets?.length === 4 && saved.insets.every(Number.isFinite)) {
+              openingBounds = { insets: saved.insets };
+              const root = document.documentElement;
+              ['top', 'right', 'bottom', 'left'].forEach((side, index) => {
+                root.style.setProperty('--exploration-clip-' + side, saved.insets[index] + '%');
+              });
+              root.classList.add('exploration-rules-opening');
+            }
+          } catch {
+            // The line transition still works without saved coordinates.
+          }
+          transition.ready.catch(fadeIn);
+          transition.finished.then(() => {
+            incomingTransition = undefined;
+            document.documentElement.classList.remove('exploration-rules-opening');
+          });
+        }, { once: true });
+      } else {
+        fadeIn();
+      }
+    }
+  </script>
+  <script type="module" src="/learning-log.js?v=three-log-previews"></script>
+</head>
+<body class="exploration-archive-page">
+  <span class="exploration-rule exploration-rule--top" aria-hidden="true"></span>
+  <span class="exploration-rule exploration-rule--bottom" aria-hidden="true"></span>
+  <a class="exploration-close" href="/" data-exploration-back aria-label="Close Exploration Log"><span aria-hidden="true">×</span></a>
+  <main class="exploration-archive">
+    <div class="exploration-archive-content">
+      <header>
+        <h1><span class="exploration-transition-title">Exploration Log</span></h1>
+      </header>
+      <div class="exploration-archive-copy">
+        <p class="exploration-archive-subtitle">Notes on what I’m learning, testing, and changing in my design work.</p>
+        <p class="exploration-archive-status is-loading" role="status">Loading entries…</p>
+        <ol class="exploration-archive-entries" data-exploration-entries></ol>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
