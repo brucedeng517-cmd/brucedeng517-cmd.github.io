@@ -1,3 +1,14 @@
+// Google Analytics: collect traffic only on the published GitHub Pages site.
+if (location.hostname === 'brucedeng517-cmd.github.io') {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  const googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KFHTJ8WK';
+  document.head.appendChild(googleTag);
+}
+
 const videos = [...document.querySelectorAll('video[data-demo]')];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const nearby = new Set();
