@@ -142,12 +142,12 @@
 @media (width < 800px) {
   #container [data-layout="375"] { --home-case-gap: 241px; }
   #container [data-layout="375"] .css-x8unx1 { row-gap: calc((var(--home-case-gap) - 1px) / 2); }
-  #container [data-layout="375"].css-x4jy0b { padding-top: 72px; }
+  #container [data-layout="375"].css-x4jy0b { padding-top: 94px; }
   #container [data-layout="375"] .css-qqk9uk { row-gap: 16px; }
 }
 
 @media (width <= 360px) {
-  #container [data-layout="375"].css-x4jy0b { padding-top: 68px; }
+  #container [data-layout="375"].css-x4jy0b { padding-top: 88px; }
   #container [data-layout="375"] .css-x2na2z { line-height: 1.3; }
 }
 

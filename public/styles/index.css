@@ -831,7 +831,10 @@ body { background-color: #fafafa; }
   inset: 0;
 }
 @media (width < 800px) {
-  #container [data-layout="375"] nav { background-color: #fafafa; }
+  #container [data-layout="375"] nav {
+    border-bottom: 1px solid #d6d3cf;
+    background-color: #fafafa;
+  }
   .workbench-home-media { aspect-ratio: 682 / 484; }
 }
 
