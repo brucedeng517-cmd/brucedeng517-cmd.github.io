@@ -835,7 +835,7 @@ body { background-color: #fafafa; }
     border-bottom: 1px solid #d6d3cf;
     background-color: #fafafa;
   }
-  .workbench-home-media { aspect-ratio: 682 / 484; }
+  #container [data-layout="375"] .home-workbench-mobile { display: none; }
 }
 
 @media (800px <= width < 1280px) {

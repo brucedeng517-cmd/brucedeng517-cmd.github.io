@@ -214,6 +214,7 @@
   width: 44px;
   height: 44px;
   place-items: center;
+  touch-action: manipulation;
   background: #fafafa;
   color: var(--exploration-ink);
   font: 400 30px/1 "Outfit:Regular", sans-serif;

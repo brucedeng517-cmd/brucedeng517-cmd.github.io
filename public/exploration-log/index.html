@@ -13,24 +13,24 @@
   <link rel="preload" href="/learning-log.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/index-fonts.css">
-  <link rel="stylesheet" href="/styles/exploration-log.css?v=three-log-previews">
+  <link rel="stylesheet" href="/styles/exploration-log.css?v=log-close">
   <script>
     let incomingTransition;
     let closePointer;
     let closing = false;
-    let returnTimer;
 
     function closeTarget(event) {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = document.querySelector('[data-exploration-back]');
       if (!link || link.contains(event.target)) return link;
-      if (!incomingTransition) return;
+      // During a cross-page transition, the browser can target the root instead of the link.
+      if (event.target !== document.documentElement || event.detail === 0 && event.type === 'click') return;
       const { left, right, top, bottom } = link.getBoundingClientRect();
       if (event.clientX >= left && event.clientX <= right &&
           event.clientY >= top && event.clientY <= bottom) return link;
     }
 
-    function returnHome(link) {
+    async function returnHome(link) {
       if (closing) return;
       closing = true;
       document.documentElement.classList.add('exploration-archive-closing');
@@ -41,19 +41,16 @@
       const current = nav?.currentEntry;
       const previous = nav?.canGoBack && current ? nav.entries()[current.index - 1] : undefined;
       const previousUrl = previous?.url ? new URL(previous.url) : undefined;
-      if (previousUrl?.origin !== home.origin || previousUrl?.pathname !== home.pathname) {
-        location.assign(home.href);
-        return;
+      if (previousUrl?.origin === home.origin && previousUrl.pathname === home.pathname) {
+        try {
+          await nav.traverseTo(previous.key).committed;
+          return;
+        } catch {
+          // Return by link if the history entry is no longer available.
+        }
       }
 
-      const openHome = () => {
-        if (returnTimer === undefined) return;
-        clearTimeout(returnTimer);
-        returnTimer = undefined;
-        location.assign(home.href);
-      };
-      returnTimer = setTimeout(openHome, 180);
-      nav.traverseTo(previous.key).committed.catch(openHome);
+      location.assign(home.href);
     }
 
     document.addEventListener('pointerdown', (event) => {
@@ -79,12 +76,8 @@
       returnHome(link);
     }, { capture: true });
 
-    window.addEventListener('pagehide', () => {
-      clearTimeout(returnTimer);
-      returnTimer = undefined;
-    });
-
-    window.addEventListener('pageshow', () => {
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
       closing = false;
       closePointer = undefined;
       document.documentElement.classList.remove('exploration-archive-closing');
