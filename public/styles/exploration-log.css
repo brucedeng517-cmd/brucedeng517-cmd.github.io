@@ -246,7 +246,16 @@
   color: var(--exploration-muted);
 }
 
+.exploration-archive h1 > .exploration-feature-status {
+  flex-basis: 8px;
+  width: 8px;
+  height: 8px;
+}
+
 .exploration-archive h1 {
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 2vw, 14px);
   font: 500 clamp(35px, 6vw, 62px)/1.07 var(--exploration-display);
   letter-spacing: -.025em;
 }
@@ -364,7 +373,10 @@
     view-transition-name: exploration-heading;
   }
 
+  .exploration-feature-status { view-transition-name: exploration-status; }
+
   ::view-transition-group(exploration-heading),
+  ::view-transition-group(exploration-status),
   ::view-transition-group(exploration-top-rule),
   ::view-transition-group(exploration-bottom-rule) {
     animation-duration: 480ms;

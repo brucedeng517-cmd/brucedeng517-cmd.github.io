@@ -13,7 +13,7 @@
   <link rel="preload" href="/learning-log.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/index-fonts.css">
-  <link rel="stylesheet" href="/styles/exploration-log.css?v=log-close">
+  <link rel="stylesheet" href="/styles/exploration-log.css?v=archive-status">
   <script>
     let incomingTransition;
     let closePointer;
@@ -144,7 +144,10 @@
   <main class="exploration-archive">
     <div class="exploration-archive-content">
       <header>
-        <h1><span class="exploration-transition-title">Exploration Log</span></h1>
+        <h1>
+          <span class="exploration-transition-title">Exploration Log</span>
+          <span class="exploration-feature-status" aria-hidden="true"></span>
+        </h1>
       </header>
       <div class="exploration-archive-copy">
         <p class="exploration-archive-subtitle">Notes on what I’m learning, testing, and changing in my design work.</p>
