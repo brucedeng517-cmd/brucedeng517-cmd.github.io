@@ -247,10 +247,10 @@
 
 .exploration-archive h1 > .exploration-feature-status {
   position: relative;
-  inset-block-start: 2px;
-  flex-basis: 11px;
-  width: 11px;
-  height: 11px;
+  inset-block-start: .12em;
+  flex-basis: 9px;
+  width: 9px;
+  height: 9px;
 }
 
 .exploration-archive h1 {
