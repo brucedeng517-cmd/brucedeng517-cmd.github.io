@@ -164,7 +164,13 @@
   .exploration-feature-entries { grid-area: 1 / 2 / 2 / 4; }
   .exploration-feature-heading { justify-content: flex-start; flex-wrap: wrap; gap: 3px 14px; }
   .exploration-feature-heading .exploration-date { font-size: 13px; }
-  .exploration-link { grid-area: 1 / 4; min-height: 44px; font-size: 15px; }
+  .exploration-link {
+    grid-area: 1 / 4;
+    align-self: start;
+    align-items: flex-start;
+    min-height: 44px;
+    font-size: 15px;
+  }
 }
 
 @media (width >= 1280px) {
