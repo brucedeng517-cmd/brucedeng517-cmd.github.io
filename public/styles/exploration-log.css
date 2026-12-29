@@ -14,7 +14,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1px 12px;
+  gap: 13px 12px;
   width: 100%;
   min-width: 0;
   padding: 3px 0 10px;
@@ -71,7 +71,7 @@
 }
 
 .exploration-feature-entry + .exploration-feature-entry {
-  margin-top: 20px;
+  margin-top: 26px;
 }
 
 .exploration-feature-heading {
@@ -156,7 +156,7 @@
 
   .exploration-feature {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: 48px;
+    column-gap: 64px;
     padding-block: 9px;
   }
 
