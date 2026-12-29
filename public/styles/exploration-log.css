@@ -17,7 +17,7 @@
   gap: 13px 12px;
   width: 100%;
   min-width: 0;
-  padding: 3px 0 10px;
+  padding: 12px 0 18px;
   border-block: 1px solid transparent;
 }
 
@@ -157,7 +157,7 @@
   .exploration-feature {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 64px;
-    padding-block: 9px;
+    padding-block: 18px;
   }
 
   .exploration-feature-masthead { align-self: start; }
