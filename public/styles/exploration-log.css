@@ -160,6 +160,7 @@
     padding-block: 9px;
   }
 
+  .exploration-feature-masthead { align-self: start; }
   .exploration-feature-entries { grid-area: 1 / 2 / 2 / 4; }
   .exploration-feature-heading { justify-content: flex-start; flex-wrap: wrap; gap: 3px 14px; }
   .exploration-feature-heading .exploration-date { font-size: 13px; }
