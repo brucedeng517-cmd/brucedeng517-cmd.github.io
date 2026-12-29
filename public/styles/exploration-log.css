@@ -246,9 +246,11 @@
 }
 
 .exploration-archive h1 > .exploration-feature-status {
-  flex-basis: 8px;
-  width: 8px;
-  height: 8px;
+  position: relative;
+  inset-block-start: 2px;
+  flex-basis: 11px;
+  width: 11px;
+  height: 11px;
 }
 
 .exploration-archive h1 {
